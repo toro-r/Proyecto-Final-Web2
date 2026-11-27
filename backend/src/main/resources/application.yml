@@ -1,0 +1,44 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: finanz-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/finanz}
+    username: ${DB_USER:finanz}
+    password: ${DB_PASSWORD:finanz}
+  jpa:
+    hibernate:
+      # update crea/ajusta las tablas a partir de las entidades. El esquema de referencia está en database/schema.sql
+      ddl-auto: ${JPA_DDL_AUTO:update}
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: America/Bogota
+  jackson:
+    time-zone: America/Bogota
+    serialization:
+      write-dates-as-timestamps: false
+    # BigDecimal se serializa como número exacto (sin notación científica)
+    generator:
+      write-bigdecimal-as-plain: true
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:cambia-esta-clave-secreta-de-desarrollo-de-32+caracteres}
+    expiration-minutes: ${JWT_EXPIRATION_MINUTES:240}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  demo-mode: ${APP_DEMO_MODE:true}
+  seed:
+    demo-data: ${SEED_DEMO_DATA:true}
+    admin-email: ${ADMIN_EMAIL:admin@finanz.local}
+    admin-password: ${ADMIN_PASSWORD:Admin12345}
+    demo-email: ${DEMO_EMAIL:demo@finanz.local}
+    demo-password: ${DEMO_PASSWORD:Demo12345}
+
+logging:
+  level:
+    com.finanz: INFO

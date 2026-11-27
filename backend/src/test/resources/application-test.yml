@@ -1,0 +1,15 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:finanz;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+
+app:
+  jwt:
+    secret: clave-de-pruebas-unitarias-con-mas-de-32-caracteres
+  seed:
+    demo-data: false

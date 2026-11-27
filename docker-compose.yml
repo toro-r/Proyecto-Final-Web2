@@ -1,0 +1,59 @@
+# FinanZ: frontend (React + Vite servido con nginx), backend (Spring Boot) y base de datos (PostgreSQL).
+# Uso: docker compose up --build
+# Las variables se leen del archivo .env (copiar desde .env.example); si no existe, se usan los valores por defecto.
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: finanz-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-finanz}
+      POSTGRES_USER: ${POSTGRES_USER:-finanz}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-finanz_dev}
+      TZ: America/Bogota
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - finanz-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-finanz} -d ${POSTGRES_DB:-finanz}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    container_name: finanz-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-finanz}
+      DB_USER: ${POSTGRES_USER:-finanz}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-finanz_dev}
+      JWT_SECRET: ${JWT_SECRET:-desarrollo-cambia-esta-clave-por-una-de-32-o-mas-caracteres}
+      JWT_EXPIRATION_MINUTES: ${JWT_EXPIRATION_MINUTES:-240}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:5173}
+      APP_DEMO_MODE: ${APP_DEMO_MODE:-true}
+      SEED_DEMO_DATA: ${SEED_DEMO_DATA:-true}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@finanz.local}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-Admin12345}
+      DEMO_EMAIL: ${DEMO_EMAIL:-demo@finanz.local}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-Demo12345}
+      TZ: America/Bogota
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"
+
+  frontend:
+    build: ./frontend
+    container_name: finanz-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "${FRONTEND_PORT:-5173}:80"
+
+volumes:
+  finanz-data:
