@@ -15,8 +15,8 @@ function ChartTooltip({ active, payload, currency }) {
   return (
     <div className="chart-tooltip">
       <strong>{d.nombre}</strong>
-      <div>Gastado: {money(d.gastado, currency)}</div>
       <div>Presupuesto: {money(d.limite, currency)}</div>
+      <div>Gastado: {money(d.gastado, currency)}</div>
       <div>
         {percent(d.porcentaje)} usado ·{' '}
         {d.disponible >= 0 ? `quedan ${money(d.disponible, currency)}` : `excedido en ${money(-d.disponible, currency)}`}
@@ -46,7 +46,7 @@ export default function BudgetVsSpendingChart({ items, currency }) {
 
   return (
     <ResponsiveContainer width="100%" height={320}>
-      {/* Categorías en el eje X; por cada una, dos barras verticales: gasto y presupuesto */}
+      {/* Categorías en el eje X; por cada una, dos barras verticales: primero el presupuesto y luego el gasto */}
       <BarChart data={data} margin={{ top: 10, right: 10, left: 0, bottom: 0 }} barGap={4} barCategoryGap="25%">
         <CartesianGrid strokeDasharray="3 3" vertical={false} />
         <XAxis dataKey="nombre" tick={{ fontSize: 12 }} interval={0} />
@@ -54,16 +54,16 @@ export default function BudgetVsSpendingChart({ items, currency }) {
         <Tooltip content={<ChartTooltip currency={currency} />} cursor={{ fillOpacity: 0.08 }} />
         <Legend
           payload={[
+            { value: 'Presupuesto', type: 'square', color: LIMIT_COLOR },
             { value: 'Gasto (normal)', type: 'square', color: LEVEL_COLORS.OK },
             { value: 'Gasto en alerta', type: 'square', color: LEVEL_COLORS.ADVERTENCIA },
             { value: 'Gasto excedido', type: 'square', color: LEVEL_COLORS.EXCEDIDO },
-            { value: 'Presupuesto', type: 'square', color: LIMIT_COLOR },
           ]}
         />
+        <Bar dataKey="limite" name="Presupuesto" fill={LIMIT_COLOR} radius={[4, 4, 0, 0]} maxBarSize={36} />
         <Bar dataKey="gastado" name="Gasto" radius={[4, 4, 0, 0]} maxBarSize={36}>
           {data.map((d) => <Cell key={d.nombre} fill={LEVEL_COLORS[d.nivel] || LEVEL_COLORS.OK} />)}
         </Bar>
-        <Bar dataKey="limite" name="Presupuesto" fill={LIMIT_COLOR} radius={[4, 4, 0, 0]} maxBarSize={36} />
       </BarChart>
     </ResponsiveContainer>
   );
