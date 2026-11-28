@@ -47,6 +47,14 @@ Para detener: `Ctrl + C` y `docker compose down`. Para borrar también los datos
 
 Se crean automáticamente al primer arranque (`SEED_DEMO_DATA=true`). También puedes registrar una cuenta nueva desde la pantalla de inicio de sesión.
 
+### Cuentas registradas a mano
+
+Estas cuentas se crearon desde la pantalla **Registrarse** y **solo existen en la base de datos del equipo donde se registraron**: no las crea el proyecto al arrancar y se borran con `docker compose down -v`.
+
+| Rol | Nombre | Correo | Contraseña |
+|---|---|---|---|
+| Usuario | Juan José | `toro27x@gmail.com` | `Toro.12345` |
+
 ## Variables de entorno
 
 Definidas en `.env` (plantilla: `.env.example`). Ninguna contraseña real va en el repositorio.
