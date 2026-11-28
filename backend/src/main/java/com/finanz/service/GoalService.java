@@ -60,9 +60,16 @@ public class GoalService {
 
     @Transactional
     public GoalResponse update(Long userId, Long id, GoalRequest req) {
-        SavingGoal g = getOwned(userId, id);
+        SavingGoal g = getOwnedForUpdate(userId, id);
+        BigDecimal nuevoObjetivo = MoneyUtils.scale(req.montoObjetivo());
+        BigDecimal acumulado = MoneyUtils.scale(contributionRepository.sumByGoal(g.getId()));
+        // Regla: los aportes nunca pueden superar la meta, tampoco bajando el objetivo después de aportar.
+        if (nuevoObjetivo.compareTo(acumulado) < 0) {
+            throw new BusinessException("El monto objetivo no puede ser menor que lo ya aportado ($ "
+                    + MoneyUtils.format(acumulado) + ").", "montoObjetivo");
+        }
         g.setNombre(req.nombre().trim());
-        g.setMontoObjetivo(MoneyUtils.scale(req.montoObjetivo()));
+        g.setMontoObjetivo(nuevoObjetivo);
         g.setFechaLimite(req.fechaLimite());
         if (req.estado() == GoalStatus.CANCELADA) {
             g.setEstado(GoalStatus.CANCELADA);
@@ -87,19 +94,28 @@ public class GoalService {
 
     @Transactional
     public GoalResponse addContribution(Long userId, Long goalId, ContributionRequest req) {
-        SavingGoal g = getOwned(userId, goalId);
+        // Bloquea la meta: la suma de aportes se valida sin que otro aporte simultáneo se cuele.
+        SavingGoal g = getOwnedForUpdate(userId, goalId);
         if (g.getEstado() == GoalStatus.CANCELADA) {
             throw new BusinessException("No puedes aportar a una meta cancelada");
         }
         if (g.getEstado() == GoalStatus.COMPLETADA) {
             throw new BusinessException("Esta meta ya está completada");
         }
-        if (req.monto().signum() <= 0) {
-            throw new BusinessException("El monto debe ser mayor que cero");
+        BigDecimal monto = MoneyUtils.scale(req.monto());
+        if (monto.signum() <= 0) {
+            throw new BusinessException("El monto debe ser mayor que cero", "monto");
+        }
+        // Regla: la suma de todos los aportes (los anteriores + este) nunca puede superar el monto de la meta.
+        BigDecimal faltante = MoneyUtils.scale(g.getMontoObjetivo())
+                .subtract(MoneyUtils.scale(contributionRepository.sumByGoal(g.getId())));
+        if (monto.compareTo(faltante) > 0) {
+            throw new BusinessException("El aporte supera el valor de la meta. Puedes aportar máximo $ "
+                    + MoneyUtils.format(faltante) + ".", "monto");
         }
         GoalContribution c = new GoalContribution();
         c.setGoal(g);
-        c.setMonto(MoneyUtils.scale(req.monto()));
+        c.setMonto(monto);
         c.setFecha(req.fecha());
         c.setNota(req.nota() == null ? null : req.nota().trim());
         contributionRepository.save(c);
@@ -135,6 +151,11 @@ public class GoalService {
     private static void refreshStatus(SavingGoal g, BigDecimal acumulado) {
         g.setEstado(MoneyUtils.nz(acumulado).compareTo(g.getMontoObjetivo()) >= 0
                 ? GoalStatus.COMPLETADA : GoalStatus.ACTIVA);
+    }
+
+    private SavingGoal getOwnedForUpdate(Long userId, Long id) {
+        return goalRepository.findByIdAndUserIdForUpdate(id, userId)
+                .orElseThrow(() -> new ResourceNotFoundException("Meta no encontrada"));
     }
 
     private SavingGoal getOwned(Long userId, Long id) {

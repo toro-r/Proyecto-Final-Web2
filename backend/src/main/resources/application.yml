@@ -10,8 +10,9 @@ spring:
     password: ${DB_PASSWORD:finanz}
   jpa:
     hibernate:
-      # update crea/ajusta las tablas a partir de las entidades. El esquema de referencia está en database/schema.sql
-      ddl-auto: ${JPA_DDL_AUTO:update}
+      # Las tablas las crea database/schema.sql (PostgreSQL lo ejecuta al iniciar el contenedor).
+      # validate: Hibernate no modifica la base; solo comprueba que coincida con las entidades.
+      ddl-auto: ${JPA_DDL_AUTO:validate}
     open-in-view: false
     properties:
       hibernate:

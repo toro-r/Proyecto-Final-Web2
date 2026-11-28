@@ -1,10 +1,14 @@
 -- =====================================================================
--- FinanZ - Esquema relacional de referencia (PostgreSQL 16)
+-- FinanZ - Esquema relacional (PostgreSQL 16)
 -- ---------------------------------------------------------------------
--- En ejecución, Spring Data JPA/Hibernate crea y actualiza estas tablas
--- a partir de las entidades (spring.jpa.hibernate.ddl-auto=update).
--- Este script documenta el modelo: claves primarias, foráneas,
--- restricciones CHECK e índices. El dinero se guarda como NUMERIC(15,2).
+-- Este script CREA la base: docker-compose lo monta en
+-- /docker-entrypoint-initdb.d y PostgreSQL lo ejecuta la primera vez que
+-- arranca con el volumen vacío. Hibernate no crea tablas: solo valida que
+-- las entidades coincidan con este esquema (ddl-auto=validate).
+-- Define claves primarias, foráneas, restricciones CHECK e índices.
+-- El dinero se guarda como NUMERIC(15,2).
+--
+-- Si cambias este archivo, recrea la base: docker compose down -v
 -- =====================================================================
 
 CREATE TABLE users (

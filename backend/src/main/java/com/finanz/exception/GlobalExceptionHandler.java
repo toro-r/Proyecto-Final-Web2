@@ -56,7 +56,7 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(BusinessException.class)
     public ResponseEntity<ApiError> handleBusiness(BusinessException ex, HttpServletRequest req) {
-        return build(ex.getStatus(), ex.getMessage(), req, null);
+        return build(ex.getStatus(), ex.getMessage(), req, ex.getCampos());
     }
 
     @ExceptionHandler(BadCredentialsException.class)

@@ -17,6 +17,8 @@ flowchart LR
 | backend | Java 21, Spring Boot 3.3 (Web, Data JPA, Validation, Security), JWT | Reglas de negocio y API REST | 8080 |
 | db | PostgreSQL 16 | Almacenamiento relacional | 5432 |
 
+**Base de datos:** el esquema lo crea `database/schema.sql`, que docker-compose monta en `/docker-entrypoint-initdb.d` del contenedor de PostgreSQL; se ejecuta la primera vez que arranca con el volumen vacío. Así las restricciones (`CHECK (monto > 0)`, tipos válidos, presupuesto único por periodo y categoría, claves foráneas) viven en la base y no solo en el código. Hibernate usa `ddl-auto=validate`: no crea ni altera tablas, solo verifica al arrancar que las entidades coincidan con el esquema. Los datos de demostración los inserta `DataSeeder` al iniciar el backend.
+
 nginx sirve los archivos estáticos de React y reenvía `/api/*` al contenedor `backend`. Así el navegador habla con un único origen y no hay problemas de CORS en Docker. En desarrollo (`npm run dev`) el frontend llama directamente a `http://localhost:8080` y el backend permite ese origen por CORS.
 
 ## 2. Backend: capas
@@ -72,6 +74,7 @@ com.finanz
 | Balance = ingresos − gastos | `StatsService` con sumas en BD (`sumByType`). |
 | Gasto de categoría vs. presupuesto del mismo periodo | `BudgetService.toResponse`: suma de gastos del mes/año del presupuesto (o de todos los gastos si es global). |
 | Avance de meta = aportes / objetivo, tope 100 % | `GoalService.toResponse` con `MoneyUtils.cappedPercentage`; la meta pasa a COMPLETADA automáticamente. |
+| La suma de aportes nunca supera el monto de la meta | `GoalService.addContribution` rechaza el aporte si es mayor que lo que falta (error 400 en el campo `monto`, con el máximo permitido); bloquea la fila de la meta (`SELECT … FOR UPDATE`) para que dos aportes simultáneos no la superen. `GoalService.update` no deja bajar el objetivo por debajo de lo aportado. |
 | Cada usuario solo accede a lo suyo | Consultas `...AndUserId` en todos los repositorios; `userId` tomado del JWT. |
 | Alertas con umbral configurable (RF-09) | `users.umbral_alerta` (10–100 %, editable en Perfil); niveles OK / ADVERTENCIA / EXCEDIDO. |
 | Admin sin acceso a datos privados | `/api/admin/**` solo expone conteos agregados, categorías base y retos. |

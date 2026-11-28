@@ -75,7 +75,7 @@ export default function Goals() {
         </div>
       )}
 
-      {editing && <GoalModal goal={editing} onClose={() => setEditing(null)} onSaved={() => { setEditing(null); load(); }} />}
+      {editing && <GoalModal goal={editing} cur={cur} onClose={() => setEditing(null)} onSaved={() => { setEditing(null); load(); }} />}
       {contributing && <ContributionModal goal={contributing} cur={cur} onClose={() => setContributing(null)}
                                           onSaved={(g) => { setContributing(null); load(); if (g.estado === 'COMPLETADA') toast(`🎉 ¡Completaste la meta "${g.nombre}"!`); }} />}
       {history && <HistoryModal goal={history} cur={cur} onClose={() => setHistory(null)} onChanged={load} />}
@@ -83,7 +83,7 @@ export default function Goals() {
   );
 }
 
-function GoalModal({ goal, onClose, onSaved }) {
+function GoalModal({ goal, cur, onClose, onSaved }) {
   const toast = useToast();
   const isNew = !goal.id;
   const [form, setForm] = useState({
@@ -100,6 +100,9 @@ function GoalModal({ goal, onClose, onSaved }) {
     const v = {};
     if (!form.nombre.trim()) v.nombre = 'El nombre es obligatorio';
     if (!form.montoObjetivo || Number(form.montoObjetivo) <= 0) v.montoObjetivo = 'El monto debe ser mayor que cero';
+    else if (!isNew && Number(form.montoObjetivo) < Number(goal.acumulado)) {
+      v.montoObjetivo = `El monto objetivo no puede ser menor que lo ya aportado (${money(goal.acumulado, cur)}).`;
+    }
     if (!form.fechaLimite) v.fechaLimite = 'La fecha límite es obligatoria';
     else if (isNew && form.fechaLimite < todayIso()) v.fechaLimite = 'La fecha no puede estar en el pasado';
     setErrors(v);
@@ -108,7 +111,12 @@ function GoalModal({ goal, onClose, onSaved }) {
       if (isNew) await goalApi.create(form); else await goalApi.update(goal.id, form);
       toast(isNew ? 'Meta creada' : 'Meta actualizada');
       onSaved();
-    } catch (err) { setErrors(fieldErrors(err)); setError(errorMessage(err)); }
+    } catch (err) {
+      const campos = fieldErrors(err);
+      setErrors(campos);
+      // Si el error es de un campo, se muestra bajo ese campo (sin repetirlo arriba)
+      setError(Object.keys(campos).length ? '' : errorMessage(err));
+    }
   };
 
   return (
@@ -120,7 +128,7 @@ function GoalModal({ goal, onClose, onSaved }) {
         </Field>
         <Field label="Monto objetivo" error={errors.montoObjetivo}>
           <input inputMode="decimal" placeholder="500000" value={form.montoObjetivo}
-                 onChange={(e) => setForm({ ...form, montoObjetivo: e.target.value.replace(',', '.') })} />
+                 onChange={(e) => { setForm({ ...form, montoObjetivo: e.target.value.replace(',', '.') }); setErrors({ ...errors, montoObjetivo: undefined }); }} />
         </Field>
         <Field label="Fecha límite" error={errors.fechaLimite}>
           <input type="date" min={isNew ? todayIso() : undefined} value={form.fechaLimite}
@@ -151,12 +159,22 @@ function ContributionModal({ goal, cur, onClose, onSaved }) {
 
   const submit = async (e) => {
     e.preventDefault();
+    setError('');
     if (!form.monto || Number(form.monto) <= 0) { setErrors({ monto: 'El monto debe ser mayor que cero' }); return; }
+    // Regla: la suma de los aportes nunca supera la meta. El backend también lo valida.
+    if (Number(form.monto) > Number(goal.faltante)) {
+      setErrors({ monto: `El aporte supera el valor de la meta. Puedes aportar máximo ${money(goal.faltante, cur)}.` });
+      return;
+    }
     try {
       const g = await goalApi.addContribution(goal.id, { ...form, nota: form.nota || null });
       toast('Aporte registrado');
       onSaved(g);
-    } catch (err) { setErrors(fieldErrors(err)); setError(errorMessage(err)); }
+    } catch (err) {
+      const campos = fieldErrors(err);
+      setErrors(campos);
+      setError(Object.keys(campos).length ? '' : errorMessage(err));
+    }
   };
 
   return (
@@ -164,8 +182,9 @@ function ContributionModal({ goal, cur, onClose, onSaved }) {
       <form onSubmit={submit} noValidate>
         <p className="muted">Faltan {money(goal.faltante, cur)} para completar la meta.</p>
         {error && <div className="alert alert-danger">{error}</div>}
-        <Field label="Monto" error={errors.monto}>
-          <input inputMode="decimal" autoFocus value={form.monto} onChange={(e) => setForm({ ...form, monto: e.target.value.replace(',', '.') })} />
+        <Field label="Monto" error={errors.monto} hint={`Máximo ${money(goal.faltante, cur)}`}>
+          <input inputMode="decimal" autoFocus value={form.monto}
+                 onChange={(e) => { setForm({ ...form, monto: e.target.value.replace(',', '.') }); setErrors({ ...errors, monto: undefined }); }} />
         </Field>
         <Field label="Fecha" error={errors.fecha}>
           <input type="date" max={todayIso()} value={form.fecha} onChange={(e) => setForm({ ...form, fecha: e.target.value })} />

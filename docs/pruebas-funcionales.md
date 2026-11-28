@@ -11,7 +11,7 @@ Para cada caso, toma una captura del resultado y guárdala en `docs/evidencias/`
 |---|---|---|
 | Unitarias de servicios | `cd backend && mvn test` | Reglas de montos, tipos, presupuestos, alertas y metas |
 | Integración de la API (H2) | `cd backend && mvn test` | Flujo completo, privacidad entre usuarios y permisos |
-| Colección Postman | Postman → Import → `postman/FinanZ.postman_collection.json` → **Run collection** | 54 peticiones con verificaciones de código de estado y reglas |
+| Colección Postman | Postman → Import → `postman/FinanZ.postman_collection.json` → **Run collection** | 55 peticiones con verificaciones de código de estado y reglas |
 
 > Evidencia sugerida: captura del resumen de `mvn test` (Tests run / Failures: 0) y del resumen del Collection Runner de Postman.
 
@@ -36,8 +36,10 @@ Para cada caso, toma una captura del resultado y guárdala en `docs/evidencias/`
 | CP-15 | RF-06 | Presupuesto global | Nuevo presupuesto con "Todos los gastos" | Fila "Gasto total del mes" | ☐ |
 | CP-16 | RF-06 | Duplicado | Crear otro presupuesto de Alimentación en el mismo mes | Mensaje "Ya existe un presupuesto…" | ☐ |
 | CP-17 | RF-07 | Crear meta y aportar | Metas → Nueva → $500.000; aporte $250.000 | Avance 50 % | ☐ |
-| CP-18 | RF-07 | Tope 100 % | Aportar más del faltante | Muestra 100 %, estado Completada | ☐ |
-| CP-19 | RF-08 | Estadísticas | Estadísticas → Este mes / Este año / Personalizado | Ingresos, gastos, ahorro neto, barras por categoría y tendencia | ☐ |
+| CP-18 | RF-07 | Aporte mayor a la meta | En una meta de $500.000 con $250.000 aportados, aportar $400.000; luego un aporte único mayor que toda la meta | Mensaje "El aporte supera el valor de la meta. Puedes aportar máximo $ 250.000" bajo el campo; no se guarda y se puede escribir otro valor | ☐ |
+| CP-18b | RF-07 | Completar la meta | Aportar exactamente lo que falta ($250.000) | Avance 100 %, estado Completada; ya no permite más aportes | ☐ |
+| CP-18c | RF-07 | Bajar el objetivo | Editar la meta y poner un objetivo menor que lo aportado | Mensaje bajo "Monto objetivo"; no se guarda | ☐ |
+| CP-19 | RF-08 | Estadísticas | Estadísticas → Este mes / Este año / Personalizado | Ingresos, gastos, ahorro neto, barras por categoría y barras de presupuesto, ingresos y gastos por cada mes del periodo elegido | ☐ |
 | CP-20 | RF-09 | Alerta por umbral | Con umbral 80 %, registrar gastos hasta superar 80 % de un presupuesto | Aviso amarillo en Dashboard y Presupuestos; rojo al superar 100 % | ☐ |
 | CP-21 | RF-10 | Retos | Retos → Unirme → registrar gastos de la categoría del reto | Progreso y estado del reto se actualizan | ☐ |
 | CP-22 | Privacidad | Datos aislados | Crear un segundo usuario y revisar sus movimientos | No ve datos del usuario demo | ☐ |

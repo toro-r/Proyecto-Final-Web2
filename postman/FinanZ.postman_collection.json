@@ -1501,7 +1501,7 @@
           ]
         },
         {
-          "name": "Aporte que supera el objetivo (tope 100%)",
+          "name": "Aporte que supera la meta (rechazado)",
           "request": {
             "method": "POST",
             "header": [
@@ -1537,9 +1537,56 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
+                  "pm.test(\"Status 400\", () => pm.response.to.have.status(400));",
+                  "const err = pm.response.json();",
+                  "pm.test(\"Mensaje con el máximo permitido\", () => pm.expect(err.mensaje).to.include(\"máximo\"));",
+                  "pm.test(\"Error asociado al campo monto\", () => pm.expect(err.campos).to.have.property(\"monto\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Aporte exacto de lo que falta (meta completada)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/goals/{{goalId}}/contributions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "goals",
+                "{{goalId}}",
+                "contributions"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"monto\": \"250000\",\n  \"fecha\": \"{{hoy}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
                   "pm.test(\"Status 201\", () => pm.response.to.have.status(201));",
                   "const g = pm.response.json();",
-                  "pm.test(\"Avance máximo 100% y meta completada\", () => { pm.expect(g.avance).to.eql(100); pm.expect(g.estado).to.eql(\"COMPLETADA\"); });"
+                  "pm.test(\"Avance 100% y meta completada\", () => { pm.expect(g.avance).to.eql(100); pm.expect(g.estado).to.eql(\"COMPLETADA\"); });",
+                  "pm.test(\"Lo aportado no supera la meta\", () => pm.expect(Number(g.acumulado)).to.be.at.most(Number(g.montoObjetivo)));"
                 ]
               }
             }
@@ -1642,7 +1689,7 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/stats/summary?desde=2026-01-01&hasta=2026-12-31&meses=12",
+              "raw": "{{baseUrl}}/stats/summary?desde=2026-01-01&hasta=2026-12-31",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -1658,10 +1705,6 @@
                 {
                   "key": "hasta",
                   "value": "2026-12-31"
-                },
-                {
-                  "key": "meses",
-                  "value": "12"
                 }
               ]
             }

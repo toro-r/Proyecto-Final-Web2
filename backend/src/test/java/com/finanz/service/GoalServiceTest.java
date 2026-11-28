@@ -71,9 +71,10 @@ class GoalServiceTest {
 
     @Test
     void contributionThatReachesTargetCompletesGoal() {
-        when(goalRepository.findByIdAndUserId(7L, 1L)).thenReturn(Optional.of(goal));
+        when(goalRepository.findByIdAndUserIdForUpdate(7L, 1L)).thenReturn(Optional.of(goal));
         when(contributionRepository.save(any(GoalContribution.class))).thenAnswer(inv -> inv.getArgument(0));
-        when(contributionRepository.sumByGoal(7L)).thenReturn(new BigDecimal("500000"));
+        // 400.000 antes del aporte; 500.000 después (justo el objetivo)
+        when(contributionRepository.sumByGoal(7L)).thenReturn(new BigDecimal("400000"), new BigDecimal("500000"));
 
         var res = service.addContribution(1L, 7L, new ContributionRequest(new BigDecimal("100000"), LocalDate.of(2026, 11, 15), null));
 
@@ -82,9 +83,47 @@ class GoalServiceTest {
     }
 
     @Test
+    void singleContributionGreaterThanTargetIsRejected() {
+        when(goalRepository.findByIdAndUserIdForUpdate(7L, 1L)).thenReturn(Optional.of(goal));
+        when(contributionRepository.sumByGoal(7L)).thenReturn(BigDecimal.ZERO);
+
+        assertThatThrownBy(() -> service.addContribution(1L, 7L,
+                new ContributionRequest(new BigDecimal("500000.01"), LocalDate.of(2026, 11, 15), null)))
+                .isInstanceOf(BusinessException.class)
+                .hasMessageContaining("500.000")
+                .satisfies(e -> assertThat(((BusinessException) e).getCampos()).containsKey("monto"));
+        verify(contributionRepository, never()).save(any());
+    }
+
+    @Test
+    void contributionsCannotAddUpToMoreThanTarget() {
+        when(goalRepository.findByIdAndUserIdForUpdate(7L, 1L)).thenReturn(Optional.of(goal));
+        when(contributionRepository.sumByGoal(7L)).thenReturn(new BigDecimal("300000"));
+
+        // Faltan 200.000: un aporte de 250.000 haría que la suma (550.000) supere la meta
+        assertThatThrownBy(() -> service.addContribution(1L, 7L,
+                new ContributionRequest(new BigDecimal("250000"), LocalDate.of(2026, 11, 15), null)))
+                .isInstanceOf(BusinessException.class)
+                .hasMessageContaining("máximo $ 200.000");
+        verify(contributionRepository, never()).save(any());
+    }
+
+    @Test
+    void targetCannotBeLoweredBelowContributions() {
+        when(goalRepository.findByIdAndUserIdForUpdate(7L, 1L)).thenReturn(Optional.of(goal));
+        when(contributionRepository.sumByGoal(7L)).thenReturn(new BigDecimal("300000"));
+
+        assertThatThrownBy(() -> service.update(1L, 7L,
+                new GoalRequest("Fondo de emergencia", new BigDecimal("250000"), LocalDate.of(2026, 12, 15), null)))
+                .isInstanceOf(BusinessException.class)
+                .satisfies(e -> assertThat(((BusinessException) e).getCampos()).containsKey("montoObjetivo"));
+        assertThat(goal.getMontoObjetivo()).isEqualByComparingTo("500000");
+    }
+
+    @Test
     void cannotContributeToCancelledGoal() {
         goal.setEstado(GoalStatus.CANCELADA);
-        when(goalRepository.findByIdAndUserId(7L, 1L)).thenReturn(Optional.of(goal));
+        when(goalRepository.findByIdAndUserIdForUpdate(7L, 1L)).thenReturn(Optional.of(goal));
 
         assertThatThrownBy(() -> service.addContribution(1L, 7L,
                 new ContributionRequest(BigDecimal.TEN, LocalDate.of(2026, 11, 15), null)))

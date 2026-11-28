@@ -89,7 +89,7 @@ mvn test
 
 - **Unitarias de servicios:** `TransactionServiceTest`, `BudgetServiceTest`, `GoalServiceTest`, `MoneyUtilsTest`.
 - **Integración de la API** (`FinanzApiIntegrationTest`, H2 en memoria): registro, login, validaciones, privacidad entre usuarios, alertas, estadísticas y permisos.
-- **Postman:** importa `postman/FinanZ.postman_collection.json` y ejecútala con el *Collection Runner* (54 peticiones con verificaciones). Requiere el proyecto corriendo.
+- **Postman:** importa `postman/FinanZ.postman_collection.json` y ejecútala con el *Collection Runner* (55 peticiones con verificaciones). Requiere el proyecto corriendo.
 - **Pruebas funcionales:** casos y formato de evidencia en [`docs/pruebas-funcionales.md`](docs/pruebas-funcionales.md).
 
 ## Funcionalidades
@@ -103,7 +103,7 @@ mvn test
 | RF-05 | Categorías base (admin) y personales (usuario) | `/categorias`, `/admin` |
 | RF-06 | Presupuestos mensuales globales o por categoría | `/presupuestos` |
 | RF-07 | Metas de ahorro con aportes | `/metas` |
-| RF-08 | Estadísticas por periodo y categoría, tendencia de 6 meses | `/estadisticas` |
+| RF-08 | Estadísticas por periodo y categoría; presupuesto, ingresos y gastos por mes del periodo | `/estadisticas` |
 | RF-09 | Alertas al alcanzar el umbral configurable del presupuesto | Dashboard y `/presupuestos` |
 | RF-10 | Retos de ahorro (opcional) | `/retos` |
 
@@ -121,7 +121,7 @@ Todas las rutas, salvo `/api/auth/**` y `/api/health`, requieren `Authorization:
 | GET/POST/PUT/DELETE | `/api/budgets?mes=&anio=` | Presupuestos con consumo |
 | GET | `/api/alerts?mes=&anio=` | Alertas de presupuesto |
 | GET/POST/PUT/DELETE | `/api/goals` · `/api/goals/{id}/contributions` | Metas y aportes |
-| GET | `/api/stats/summary?desde=&hasta=&meses=` · `/api/dashboard` | Estadísticas |
+| GET | `/api/stats/summary?desde=&hasta=` · `/api/dashboard` | Estadísticas |
 | GET/POST/DELETE | `/api/challenges` · `/mine` · `/{id}/join` · `/participations/{id}` | Retos |
 | GET/POST/PUT/DELETE | `/api/admin/metrics` · `/categories` · `/challenges` | Solo administrador |
 
@@ -134,7 +134,7 @@ Todas las rutas, salvo `/api/auth/**` y `/api/health`, requieren `Authorization:
 ├── frontend/             React + Vite (pages, components, api, context)
 │   ├── Dockerfile
 │   └── nginx.conf
-├── database/schema.sql   Esquema relacional de referencia (PostgreSQL)
+├── database/schema.sql   Esquema de la base (tablas, FK, CHECK, índices); PostgreSQL lo ejecuta al crear el contenedor
 ├── docs/                 Arquitectura, diagrama ER y pruebas funcionales
 ├── postman/              Colección de pruebas de la API
 ├── docker-compose.yml
@@ -148,3 +148,4 @@ Más detalle en [`docs/arquitectura.md`](docs/arquitectura.md) y [`docs/diagrama
 - **"port is already allocated":** otro programa usa el puerto. Cambia `FRONTEND_PORT`, `BACKEND_PORT` o `DB_PORT` en `.env`.
 - **El backend se reinicia al arrancar:** espera a que PostgreSQL esté listo (el compose ya espera su *healthcheck*). Revisa `docker compose logs backend`.
 - **Cambiaste credenciales de la BD y no conecta:** el volumen conserva la configuración anterior. Ejecuta `docker compose down -v` y vuelve a levantar.
+- **Cambiaste `database/schema.sql` o una entidad y el backend no arranca (`Schema-validation`):** el esquema solo se crea con el volumen vacío y Hibernate valida que coincida con las entidades. Ajusta ambos para que coincidan y ejecuta `docker compose down -v` para recrear la base (los datos de demostración se vuelven a crear solos).

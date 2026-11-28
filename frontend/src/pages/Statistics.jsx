@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import {
-  Bar, BarChart, CartesianGrid, Cell, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis,
+  Bar, BarChart, CartesianGrid, Cell, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from 'recharts';
 import { errorMessage } from '../api/client.js';
 import { statsApi } from '../api/services.js';
+import BudgetVsSpendingChart from '../components/BudgetVsSpendingChart.jsx';
 import Loader from '../components/Loader.jsx';
 import StatCard from '../components/StatCard.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
@@ -43,7 +44,7 @@ export default function Statistics() {
   useEffect(() => {
     if (!range.desde || !range.hasta) return;
     setError('');
-    statsApi.summary({ ...range, meses: 6 }).then(setData).catch((e) => setError(errorMessage(e)));
+    statsApi.summary(range).then(setData).catch((e) => setError(errorMessage(e)));
   }, [range]);
 
   const choose = (key) => {
@@ -54,6 +55,8 @@ export default function Statistics() {
   const gastos = (data?.gastosPorCategoria || []).map((c) => ({ ...c, total: Number(c.total) }));
   const tendencia = (data?.tendencia || []).map((p) => ({
     ...p, ingresos: Number(p.ingresos), gastos: Number(p.gastos), balance: Number(p.balance),
+    // null = el mes no tiene presupuesto (no se dibuja barra)
+    presupuesto: p.presupuesto == null ? null : Number(p.presupuesto),
   }));
 
   return (
@@ -120,18 +123,30 @@ export default function Statistics() {
           </div>
 
           <div className="card">
-            <h2>Tendencia de los últimos 6 meses</h2>
-            <ResponsiveContainer width="100%" height={300}>
-              <LineChart data={tendencia} margin={{ top: 10, right: 20, left: 0, bottom: 0 }}>
+            <h2>Gasto vs. presupuesto por categoría</h2>
+            <p className="small muted">
+              Gasto de cada categoría frente a su presupuesto, en los meses del periodo que tienen presupuesto.
+            </p>
+            <BudgetVsSpendingChart items={data.presupuestoPorCategoria} currency={cur} />
+          </div>
+
+          <div className="card">
+            <h2>Presupuesto, ingresos y gastos por mes</h2>
+            <p className="small muted">
+              Meses del periodo seleccionado. Presupuesto = el global del mes; si no hay global, la suma de los
+              presupuestos por categoría.
+            </p>
+            <ResponsiveContainer width="100%" height={320}>
+              <BarChart data={tendencia} margin={{ top: 10, right: 10, left: 0, bottom: 0 }} barGap={2} barCategoryGap="20%">
                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
                 <XAxis dataKey="etiqueta" tick={{ fontSize: 12 }} />
-                <YAxis tickFormatter={compact} width={60} />
-                <Tooltip formatter={(v) => money(v, cur)} />
+                <YAxis tickFormatter={compact} width={55} />
+                <Tooltip formatter={(v) => (v == null ? 'Sin presupuesto' : money(v, cur))} cursor={{ fillOpacity: 0.08 }} />
                 <Legend />
-                <Line type="monotone" dataKey="ingresos" name="Ingresos" stroke="#16A34A" strokeWidth={2} />
-                <Line type="monotone" dataKey="gastos" name="Gastos" stroke="#DC2626" strokeWidth={2} />
-                <Line type="monotone" dataKey="balance" name="Balance" stroke="#0F766E" strokeDasharray="5 4" strokeWidth={2} />
-              </LineChart>
+                <Bar dataKey="presupuesto" name="Presupuesto" fill="#B8C4C1" radius={[4, 4, 0, 0]} maxBarSize={28} />
+                <Bar dataKey="ingresos" name="Ingresos" fill="#16A34A" radius={[4, 4, 0, 0]} maxBarSize={28} />
+                <Bar dataKey="gastos" name="Gastos" fill="#DC2626" radius={[4, 4, 0, 0]} maxBarSize={28} />
+              </BarChart>
             </ResponsiveContainer>
           </div>
 

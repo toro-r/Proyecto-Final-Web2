@@ -1,6 +1,6 @@
 # Diagrama entidad-relación – FinanZ
 
-El diagrama se escribe en Mermaid (GitHub y VS Code con la extensión *Markdown Preview Mermaid Support* lo dibujan automáticamente). El DDL equivalente está en [`database/schema.sql`](../database/schema.sql).
+El diagrama se escribe en Mermaid (GitHub y VS Code con la extensión *Markdown Preview Mermaid Support* lo dibujan automáticamente). El DDL que crea la base está en [`database/schema.sql`](../database/schema.sql) (PostgreSQL lo ejecuta al crear el contenedor).
 
 ```mermaid
 erDiagram

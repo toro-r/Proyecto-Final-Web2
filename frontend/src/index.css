@@ -149,6 +149,7 @@ textarea { resize: vertical; }
 .progress-fill.warning { background: var(--warning); }
 .progress-fill.danger { background: var(--negative); }
 .pct { min-width: 3.5rem; text-align: right; }
+.chart-tooltip { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0.5rem 0.75rem; box-shadow: var(--shadow); font-size: 0.85rem; line-height: 1.5; }
 .pct-advertencia { color: var(--warning); }
 .pct-excedido { color: var(--negative); }
 
@@ -228,6 +229,7 @@ textarea { resize: vertical; }
   .container { padding: 1rem; }
   .grid.two-cols.tight { grid-template-columns: 1fr 1fr; }
   .page-header .btn { width: 100%; }
+  .page-header .row { flex-wrap: wrap; width: 100%; }
 
   /* Tabla de movimientos como tarjetas en móvil */
   .table thead { display: none; }

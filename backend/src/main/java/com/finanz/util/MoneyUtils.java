@@ -2,6 +2,8 @@ package com.finanz.util;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.text.NumberFormat;
+import java.util.Locale;
 
 /** Utilidades para cálculos monetarios con BigDecimal (nunca double/float). */
 public final class MoneyUtils {
@@ -12,6 +14,14 @@ public final class MoneyUtils {
 
     public static BigDecimal nz(BigDecimal value) {
         return value == null ? BigDecimal.ZERO : value;
+    }
+
+    /** Formato para mensajes al usuario: 250000.5 -> "250.000,5" (separadores de Colombia, máx. 2 decimales). */
+    public static String format(BigDecimal value) {
+        NumberFormat nf = NumberFormat.getNumberInstance(Locale.of("es", "CO"));
+        nf.setMinimumFractionDigits(0);
+        nf.setMaximumFractionDigits(2);
+        return nf.format(nz(value));
     }
 
     /** Normaliza a 2 decimales. */

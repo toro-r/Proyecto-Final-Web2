@@ -22,9 +22,8 @@ public class StatsController {
     @GetMapping("/stats/summary")
     public SummaryResponse summary(
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate desde,
-            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate hasta,
-            @RequestParam(required = false) Integer meses) {
-        return statsService.summary(SecurityUtils.currentUserId(), desde, hasta, meses);
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate hasta) {
+        return statsService.summary(SecurityUtils.currentUserId(), desde, hasta);
     }
 
     @GetMapping("/dashboard")

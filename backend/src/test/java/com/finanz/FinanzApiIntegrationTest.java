@@ -1,5 +1,6 @@
 package com.finanz;
 
+import java.nio.charset.StandardCharsets;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
@@ -30,13 +31,13 @@ class FinanzApiIntegrationTest {
                 {"nombre":"Prueba","email":"%s","password":"Clave1234"}""".formatted(email);
         String res = mvc.perform(post("/api/auth/register").contentType(MediaType.APPLICATION_JSON).content(body))
                 .andExpect(status().isCreated())
-                .andReturn().getResponse().getContentAsString();
+                .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
         return mapper.readTree(res).get("token").asText();
     }
 
     private long categoryId(String token, String nombre) throws Exception {
         String res = mvc.perform(get("/api/categories").header("Authorization", "Bearer " + token))
-                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
         for (JsonNode n : mapper.readTree(res)) {
             if (n.get("nombre").asText().equals(nombre)) return n.get("id").asLong();
         }
@@ -72,7 +73,7 @@ class FinanzApiIntegrationTest {
                                 + ",\"descripcion\":\"Mercado\"}"))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.monto").value(85000.50))
-                .andReturn().getResponse().getContentAsString();
+                .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
         long txId = mapper.readTree(created).get("id").asLong();
 
         // Beto no puede ver ni borrar el movimiento de Ana -> 404
@@ -112,7 +113,7 @@ class FinanzApiIntegrationTest {
     void adminCanSeeAggregatedMetrics() throws Exception {
         String res = mvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON)
                         .content("{\"email\":\"admin@finanz.local\",\"password\":\"Admin12345\"}"))
-                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
         String token = mapper.readTree(res).get("token").asText();
 
         mvc.perform(get("/api/admin/metrics").header("Authorization", "Bearer " + token))

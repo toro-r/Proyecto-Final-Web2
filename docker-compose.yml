@@ -16,6 +16,8 @@ services:
       - "${DB_PORT:-5432}:5432"
     volumes:
       - finanz-data:/var/lib/postgresql/data
+      # Crea tablas, restricciones e índices la primera vez (volumen vacío)
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-finanz} -d ${POSTGRES_DB:-finanz}"]
       interval: 5s
