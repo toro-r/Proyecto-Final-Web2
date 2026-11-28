@@ -143,8 +143,9 @@ export default function Statistics() {
                 <YAxis tickFormatter={compact} width={55} />
                 <Tooltip formatter={(v) => (v == null ? 'Sin presupuesto' : money(v, cur))} cursor={{ fillOpacity: 0.08 }} />
                 <Legend />
-                <Bar dataKey="presupuesto" name="Presupuesto" fill="#B8C4C1" radius={[4, 4, 0, 0]} maxBarSize={28} />
+                {/* Orden por mes: ingresos, presupuesto y gastos (también en la leyenda y el tooltip) */}
                 <Bar dataKey="ingresos" name="Ingresos" fill="#16A34A" radius={[4, 4, 0, 0]} maxBarSize={28} />
+                <Bar dataKey="presupuesto" name="Presupuesto" fill="#B8C4C1" radius={[4, 4, 0, 0]} maxBarSize={28} />
                 <Bar dataKey="gastos" name="Gastos" fill="#DC2626" radius={[4, 4, 0, 0]} maxBarSize={28} />
               </BarChart>
             </ResponsiveContainer>
