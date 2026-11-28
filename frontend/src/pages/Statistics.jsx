@@ -123,7 +123,7 @@ export default function Statistics() {
           </div>
 
           <div className="card">
-            <h2>Gasto vs. presupuesto por categoría</h2>
+            <h2>Presupuesto vs. gasto por categoría</h2>
             <p className="small muted">
               Gasto de cada categoría frente a su presupuesto, en los meses del periodo que tienen presupuesto.
             </p>
