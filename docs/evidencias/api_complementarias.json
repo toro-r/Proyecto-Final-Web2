@@ -1,0 +1,436 @@
+{
+  "verificaciones": [
+    {
+      "caso": "CP-05",
+      "titulo": "Recuperar contraseña",
+      "estado": "APROBADO",
+      "obtenido": "forgot 200 → reset 200 → login nueva 200 · login anterior 401"
+    },
+    {
+      "caso": "CP-09",
+      "titulo": "Decimales exactos",
+      "estado": "APROBADO",
+      "obtenido": "Total de gastos = 0.3"
+    },
+    {
+      "caso": "CP-13",
+      "titulo": "Categoría en uso",
+      "estado": "APROBADO",
+      "obtenido": "HTTP 409: La categoría está en uso por movimientos o presupuestos y no se puede eliminar"
+    },
+    {
+      "caso": "CP-18c",
+      "titulo": "Bajar el objetivo",
+      "estado": "APROBADO",
+      "obtenido": "HTTP 400: {\"montoObjetivo\":\"El monto objetivo no puede ser menor que lo ya aportado ($ 300.000).\"}"
+    }
+  ],
+  "peticiones": [
+    {
+      "caso": "CP-05",
+      "desc": "Registro de usuario temporal",
+      "metodo": "POST",
+      "url": "/api/auth/register",
+      "peticion": {
+        "nombre": "Usuario Matriz",
+        "email": "cp.extra1796295568316@test.local",
+        "password": "Clave1234"
+      },
+      "status": 201,
+      "respuesta": {
+        "token": "eyJhbGciOiJI…(recortado)",
+        "user": {
+          "id": 5,
+          "nombre": "Usuario Matriz",
+          "email": "cp.extra1796295568316@test.local",
+          "moneda": "COP",
+          "tema": "claro",
+          "umbralAlerta": 80,
+          "role": "USER"
+        }
+      }
+    },
+    {
+      "caso": "CP-05",
+      "desc": "Solicitar código de recuperación",
+      "metodo": "POST",
+      "url": "/api/auth/forgot-password",
+      "peticion": {
+        "email": "cp.extra1796295568316@test.local"
+      },
+      "status": 200,
+      "respuesta": {
+        "mensaje": "Si el correo está registrado, se generó un código de recuperación válido por 30 minutos.",
+        "detalle": "ZM6W4EWN"
+      }
+    },
+    {
+      "caso": "CP-05",
+      "desc": "Restablecer con el código",
+      "metodo": "POST",
+      "url": "/api/auth/reset-password",
+      "peticion": {
+        "token": "ZM6W4EWN",
+        "nuevaPassword": "NuevaClave99"
+      },
+      "status": 200,
+      "respuesta": {
+        "mensaje": "Contraseña actualizada. Ya puedes iniciar sesión.",
+        "detalle": null
+      }
+    },
+    {
+      "caso": "CP-05",
+      "desc": "Login con la nueva contraseña",
+      "metodo": "POST",
+      "url": "/api/auth/login",
+      "peticion": {
+        "email": "cp.extra1796295568316@test.local",
+        "password": "NuevaClave99"
+      },
+      "status": 200,
+      "respuesta": {
+        "token": "eyJhbGciOiJI…(recortado)",
+        "user": {
+          "id": 5,
+          "nombre": "Usuario Matriz",
+          "email": "cp.extra1796295568316@test.local",
+          "moneda": "COP",
+          "tema": "claro",
+          "umbralAlerta": 80,
+          "role": "USER"
+        }
+      }
+    },
+    {
+      "caso": "CP-05",
+      "desc": "Login con la contraseña anterior",
+      "metodo": "POST",
+      "url": "/api/auth/login",
+      "peticion": {
+        "email": "cp.extra1796295568316@test.local",
+        "password": "Clave1234"
+      },
+      "status": 401,
+      "respuesta": {
+        "timestamp": "2026-12-03T05:59:29.303673689",
+        "status": 401,
+        "error": "Unauthorized",
+        "mensaje": "Correo o contraseña incorrectos",
+        "path": "/api/auth/login"
+      }
+    },
+    {
+      "caso": "CP-09",
+      "desc": "Listar categorías",
+      "metodo": "GET",
+      "url": "/api/categories",
+      "peticion": null,
+      "status": 200,
+      "respuesta": [
+        {
+          "id": 1,
+          "nombre": "Alimentación",
+          "tipo": "GASTO",
+          "esDefault": true,
+          "color": "#F97316"
+        },
+        {
+          "id": 3,
+          "nombre": "Estudio",
+          "tipo": "GASTO",
+          "esDefault": true,
+          "color": "#8B5CF6"
+        },
+        {
+          "id": 4,
+          "nombre": "Ocio",
+          "tipo": "GASTO",
+          "esDefault": true,
+          "color": "#EC4899"
+        },
+        {
+          "id": 7,
+          "nombre": "Otros",
+          "tipo": "GASTO",
+          "esDefault": true,
+          "color": "#6B7280"
+        },
+        {
+          "id": 13,
+          "nombre": "Regalos",
+          "tipo": "GASTO",
+          "esDefault": true,
+          "color": "#F43F5E"
+        },
+        {
+          "id": 15,
+          "nombre": "Regalos 387466",
+          "tipo": "GASTO",
+          "esDefault": true,
+          "color": "#0F766E"
+        },
+        {
+          "id": 6,
+          "nombre": "Salud",
+          "tipo": "GASTO",
+          "esDefault": true,
+          "color": "#EF4444"
+        },
+        {
+          "id": 2,
+          "nombre": "Transporte",
+          "tipo": "GASTO",
+          "esDefault": true,
+          "color": "#3B82F6"
+        },
+        {
+          "id": 5,
+          "nombre": "Vivienda",
+          "tipo": "GASTO",
+          "esDefault": true,
+          "color": "#14B8A6"
+        },
+        {
+          "id": 10,
+          "nombre": "Freelance",
+          "tipo": "INGRESO",
+          "esDefault": true,
+          "color": "#0EA5E9"
+        },
+        {
+          "id": 9,
+          "nombre": "Mesada",
+          "tipo": "INGRESO",
+          "esDefault": true,
+          "color": "#22C55E"
+        },
+        {
+          "id": 11,
+          "nombre": "Otros ingresos",
+          "tipo": "INGRESO",
+          "esDefault": true,
+          "color": "#84CC16"
+        },
+        {
+          "id": 8,
+          "nombre": "Salario",
+          "tipo": "INGRESO",
+          "esDefault": true,
+          "color": "#16A34A"
+        }
+      ]
+    },
+    {
+      "caso": "CP-09",
+      "desc": "Gasto de 0.10",
+      "metodo": "POST",
+      "url": "/api/transactions",
+      "peticion": {
+        "tipo": "GASTO",
+        "categoryId": 1,
+        "monto": "0.10",
+        "fecha": "2026-12-03",
+        "descripcion": "Decimal A"
+      },
+      "status": 201,
+      "respuesta": {
+        "id": 34,
+        "tipo": "GASTO",
+        "monto": 0.1,
+        "fecha": "2026-12-03",
+        "descripcion": "Decimal A",
+        "categoryId": 1,
+        "categoryNombre": "Alimentación",
+        "categoryColor": "#F97316"
+      }
+    },
+    {
+      "caso": "CP-09",
+      "desc": "Gasto de 0.20",
+      "metodo": "POST",
+      "url": "/api/transactions",
+      "peticion": {
+        "tipo": "GASTO",
+        "categoryId": 1,
+        "monto": "0.20",
+        "fecha": "2026-12-03",
+        "descripcion": "Decimal B"
+      },
+      "status": 201,
+      "respuesta": {
+        "id": 35,
+        "tipo": "GASTO",
+        "monto": 0.2,
+        "fecha": "2026-12-03",
+        "descripcion": "Decimal B",
+        "categoryId": 1,
+        "categoryNombre": "Alimentación",
+        "categoryColor": "#F97316"
+      }
+    },
+    {
+      "caso": "CP-09",
+      "desc": "Resumen del mes",
+      "metodo": "GET",
+      "url": "/api/stats/summary",
+      "peticion": null,
+      "status": 200,
+      "respuesta": {
+        "desde": "2026-12-01",
+        "hasta": "2026-12-31",
+        "ingresos": 0,
+        "gastos": 0.3,
+        "balance": -0.3,
+        "tasaAhorro": 0,
+        "gastosPorCategoria": [
+          {
+            "categoryId": 1,
+            "nombre": "Alimentación",
+            "color": "#F97316",
+            "total": 0.3,
+            "porcentaje": 100
+          }
+        ],
+        "ingresosPorCategoria": [],
+        "tendencia": [
+          {
+            "anio": 2026,
+            "mes": 12,
+            "etiqueta": "dic 2026",
+            "ingresos": 0,
+            "gastos": 0.3,
+            "balance": -0.3,
+            "presupuesto": null
+          }
+        ],
+        "presupuestoPorCategoria": []
+      }
+    },
+    {
+      "caso": "CP-13",
+      "desc": "Crear categoría personal",
+      "metodo": "POST",
+      "url": "/api/categories",
+      "peticion": {
+        "nombre": "Mascotas",
+        "tipo": "GASTO",
+        "color": "#0F766E"
+      },
+      "status": 201,
+      "respuesta": {
+        "id": 16,
+        "nombre": "Mascotas",
+        "tipo": "GASTO",
+        "esDefault": false,
+        "color": "#0F766E"
+      }
+    },
+    {
+      "caso": "CP-13",
+      "desc": "Gasto con la categoría personal",
+      "metodo": "POST",
+      "url": "/api/transactions",
+      "peticion": {
+        "tipo": "GASTO",
+        "categoryId": 16,
+        "monto": "45000",
+        "fecha": "2026-12-03",
+        "descripcion": "Concentrado"
+      },
+      "status": 201,
+      "respuesta": {
+        "id": 36,
+        "tipo": "GASTO",
+        "monto": 45000,
+        "fecha": "2026-12-03",
+        "descripcion": "Concentrado",
+        "categoryId": 16,
+        "categoryNombre": "Mascotas",
+        "categoryColor": "#0F766E"
+      }
+    },
+    {
+      "caso": "CP-13",
+      "desc": "Eliminar categoría en uso",
+      "metodo": "DELETE",
+      "url": "/api/categories/16",
+      "peticion": null,
+      "status": 409,
+      "respuesta": {
+        "timestamp": "2026-12-03T05:59:29.497483192",
+        "status": 409,
+        "error": "Conflict",
+        "mensaje": "La categoría está en uso por movimientos o presupuestos y no se puede eliminar",
+        "path": "/api/categories/16"
+      }
+    },
+    {
+      "caso": "CP-18c",
+      "desc": "Crear meta de 500.000",
+      "metodo": "POST",
+      "url": "/api/goals",
+      "peticion": {
+        "nombre": "Viaje",
+        "montoObjetivo": "500000",
+        "fechaLimite": "2027-12-31"
+      },
+      "status": 201,
+      "respuesta": {
+        "id": 5,
+        "nombre": "Viaje",
+        "montoObjetivo": 500000,
+        "fechaLimite": "2027-12-31",
+        "estado": "ACTIVA",
+        "acumulado": 0,
+        "faltante": 500000,
+        "avance": 0,
+        "diasRestantes": 393
+      }
+    },
+    {
+      "caso": "CP-18c",
+      "desc": "Aporte de 300.000",
+      "metodo": "POST",
+      "url": "/api/goals/5/contributions",
+      "peticion": {
+        "monto": "300000",
+        "fecha": "2026-12-03"
+      },
+      "status": 201,
+      "respuesta": {
+        "id": 5,
+        "nombre": "Viaje",
+        "montoObjetivo": 500000,
+        "fechaLimite": "2027-12-31",
+        "estado": "ACTIVA",
+        "acumulado": 300000,
+        "faltante": 200000,
+        "avance": 60,
+        "diasRestantes": 393
+      }
+    },
+    {
+      "caso": "CP-18c",
+      "desc": "Editar objetivo a 200.000",
+      "metodo": "PUT",
+      "url": "/api/goals/5",
+      "peticion": {
+        "nombre": "Viaje",
+        "montoObjetivo": "200000",
+        "fechaLimite": "2027-12-31"
+      },
+      "status": 400,
+      "respuesta": {
+        "timestamp": "2026-12-03T05:59:29.586822987",
+        "status": 400,
+        "error": "Bad Request",
+        "mensaje": "El monto objetivo no puede ser menor que lo ya aportado ($ 300.000).",
+        "path": "/api/goals/5",
+        "campos": {
+          "montoObjetivo": "El monto objetivo no puede ser menor que lo ya aportado ($ 300.000)."
+        }
+      }
+    }
+  ]
+}

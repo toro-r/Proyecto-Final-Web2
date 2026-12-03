@@ -1,0 +1,209 @@
+{
+  "resumen": {
+    "fecha": "2026-12-03T10:56:43.891Z",
+    "total": 22,
+    "aprobados": 22,
+    "erroresJs": [],
+    "usuarioNuevo": "laura.pruebas387466@test.local"
+  },
+  "resultados": [
+    {
+      "id": "UI-01",
+      "cp": "CP-04",
+      "titulo": "Pantalla de inicio de sesión",
+      "esperado": "Formulario de login visible con enlaces a registro y recuperación",
+      "obtenido": "Formulario visible (correo, contraseña, crear cuenta, recuperar contraseña)",
+      "estado": "APROBADO",
+      "ms": 296
+    },
+    {
+      "id": "UI-02",
+      "cp": "CP-04",
+      "titulo": "Login con contraseña incorrecta",
+      "esperado": "Mensaje de error y permanece en /login",
+      "obtenido": "Alerta: \"Correo o contraseña incorrectos\"",
+      "estado": "APROBADO",
+      "ms": 1153
+    },
+    {
+      "id": "UI-03",
+      "cp": "CP-04",
+      "titulo": "Login usuario demo (rol USER) y dashboard",
+      "esperado": "Redirige a /inicio con saludo, resumen, metas y gráfico",
+      "obtenido": "URL /inicio · \"Hola, Alex 👋\"",
+      "estado": "APROBADO",
+      "ms": 1932
+    },
+    {
+      "id": "UI-04",
+      "cp": "CP-08",
+      "titulo": "Validación del formulario de movimiento",
+      "esperado": "Errores por campo (categoría, monto 0, fecha futura); no se guarda",
+      "obtenido": "Errores: Selecciona una categoría | El monto debe ser mayor que cero | La fecha no puede ser futura",
+      "estado": "APROBADO",
+      "ms": 282
+    },
+    {
+      "id": "UI-05",
+      "cp": "CP-07",
+      "titulo": "Registrar un gasto (creación)",
+      "esperado": "Mensaje \"Movimiento registrado\" y aparece en Últimos movimientos",
+      "obtenido": "Toast \"Movimiento registrado\"; primer ítem: Gasto · Alimentación · $ 35.000,50",
+      "estado": "APROBADO",
+      "ms": 381
+    },
+    {
+      "id": "UI-06",
+      "cp": "CP-10",
+      "titulo": "Listado y filtro de movimientos",
+      "esperado": "La tabla muestra el movimiento creado al buscar por descripción",
+      "obtenido": "1 fila encontrada: 03 de dic de 2026 Almuerzo prueba E2E 387466 Alimentación Gasto −$ 35.000,50 EditarEliminar",
+      "estado": "APROBADO",
+      "ms": 618
+    },
+    {
+      "id": "UI-07",
+      "cp": "CP-19",
+      "titulo": "Consulta de estadísticas",
+      "esperado": "Ingresos, gastos, ahorro neto y gráficas del periodo",
+      "obtenido": "10 gráficas renderizadas",
+      "estado": "APROBADO",
+      "ms": 1860
+    },
+    {
+      "id": "UI-08",
+      "cp": "CP-04",
+      "titulo": "Cierre de sesión y protección de rutas",
+      "esperado": "Vuelve a /login y /inicio redirige a /login sin sesión",
+      "obtenido": "Token eliminado; /inicio → /login",
+      "estado": "APROBADO",
+      "ms": 205
+    },
+    {
+      "id": "UI-09",
+      "cp": "CP-03",
+      "titulo": "Registro con contraseña débil",
+      "esperado": "Error bajo el campo contraseña; no se crea la cuenta",
+      "obtenido": "Error: \"La contraseña debe tener al menos 8 caracteres, con letras y números\"",
+      "estado": "APROBADO",
+      "ms": 280
+    },
+    {
+      "id": "UI-10",
+      "cp": "CP-02",
+      "titulo": "Registro con correo duplicado",
+      "esperado": "Mensaje de cuenta existente (409)",
+      "obtenido": "Alerta: \"Ya existe una cuenta con ese correo\"",
+      "estado": "APROBADO",
+      "ms": 236
+    },
+    {
+      "id": "UI-11",
+      "cp": "CP-01",
+      "titulo": "Registro válido de usuario nuevo",
+      "esperado": "Crea la cuenta y entra al dashboard",
+      "obtenido": "Cuenta laura.pruebas387466@test.local creada; saludo \"Hola, Laura 👋\"",
+      "estado": "APROBADO",
+      "ms": 1117
+    },
+    {
+      "id": "UI-12",
+      "cp": "CP-22",
+      "titulo": "Privacidad: el usuario nuevo no ve datos del demo",
+      "esperado": "Lista de movimientos vacía",
+      "obtenido": "0 movimientos visibles para el usuario nuevo",
+      "estado": "APROBADO",
+      "ms": 928
+    },
+    {
+      "id": "UI-13",
+      "cp": "CP-12",
+      "titulo": "Crear categoría personal",
+      "esperado": "La categoría \"Mascotas\" aparece en la lista de gastos",
+      "obtenido": "Categoría personal \"Mascotas\" listada",
+      "estado": "APROBADO",
+      "ms": 336
+    },
+    {
+      "id": "UI-14",
+      "cp": "CP-14",
+      "titulo": "Crear presupuesto por categoría",
+      "esperado": "Fila de Alimentación con barra de % consumido",
+      "obtenido": "Toast \"Presupuesto creado\"",
+      "estado": "APROBADO",
+      "ms": 863
+    },
+    {
+      "id": "UI-15",
+      "cp": "CP-16",
+      "titulo": "Presupuesto duplicado",
+      "esperado": "Mensaje \"Ya existe un presupuesto…\"; no se guarda",
+      "obtenido": "Alerta: \"Ya existe un presupuesto para Alimentación en ese mes\"",
+      "estado": "APROBADO",
+      "ms": 192
+    },
+    {
+      "id": "UI-16",
+      "cp": "CP-17",
+      "titulo": "Crear meta de ahorro y aportar 50 %",
+      "esperado": "Meta de $500.000 con aporte de $250.000 → avance 50 %",
+      "obtenido": "Meta creada y aporte registrado (avance 50 %)",
+      "estado": "APROBADO",
+      "ms": 1153
+    },
+    {
+      "id": "UI-17",
+      "cp": "CP-18",
+      "titulo": "Aporte mayor a lo que falta",
+      "esperado": "Error bajo \"Monto\" con el máximo permitido; no se guarda",
+      "obtenido": "Error: \"El aporte supera el valor de la meta. Puedes aportar máximo $ 250.000.\"",
+      "estado": "APROBADO",
+      "ms": 203
+    },
+    {
+      "id": "UI-18",
+      "cp": "CP-25",
+      "titulo": "Vista responsive (375 px) con menú abierto",
+      "esperado": "Menú colapsable y contenido adaptado a móvil",
+      "obtenido": "Menú hamburguesa desplegado en 375 px",
+      "estado": "APROBADO",
+      "ms": 983
+    },
+    {
+      "id": "UI-19",
+      "cp": "CP-23",
+      "titulo": "Login administrador y panel",
+      "esperado": "Redirige a /admin con métricas agregadas, sin montos de usuarios",
+      "obtenido": "URL /admin · \"Panel de administración\"",
+      "estado": "APROBADO",
+      "ms": 1606
+    },
+    {
+      "id": "UI-20",
+      "cp": "CP-24",
+      "titulo": "Admin crea categoría base",
+      "esperado": "La categoría base \"Regalos\" aparece en el panel",
+      "obtenido": "Categoría base \"Regalos 387466\" creada",
+      "estado": "APROBADO",
+      "ms": 288
+    },
+    {
+      "id": "UI-21",
+      "cp": "CP-23",
+      "titulo": "Admin no accede a rutas de usuario",
+      "esperado": "Al abrir /movimientos no ve datos financieros",
+      "obtenido": "Redirigido a /admin",
+      "estado": "APROBADO",
+      "ms": 915
+    },
+    {
+      "id": "UI-22",
+      "cp": "CP-04",
+      "titulo": "Cierre de sesión del administrador",
+      "esperado": "Vuelve a /login y /admin queda protegido",
+      "obtenido": "/admin → /login tras salir",
+      "estado": "APROBADO",
+      "ms": 288
+    }
+  ]
+}

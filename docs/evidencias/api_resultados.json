@@ -1,0 +1,2030 @@
+{
+  "resumen": {
+    "fecha": "2026-12-03T10:46:27.696Z",
+    "peticiones": 55,
+    "peticionesFallidas": 0,
+    "aserciones": 72,
+    "asercionesFallidas": 0,
+    "duracion_ms": 7636,
+    "tiempoPromedio_ms": 67
+  },
+  "resultados": [
+    {
+      "n": 1,
+      "carpeta": "0. Salud",
+      "nombre": "Health check",
+      "metodo": "GET",
+      "url": "/api/health",
+      "status": 200,
+      "statusTexto": "OK",
+      "tiempo_ms": 76,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 200",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": {
+        "status": "UP"
+      }
+    },
+    {
+      "n": 2,
+      "carpeta": "1. Autenticación",
+      "nombre": "Registro (correo aleatorio)",
+      "metodo": "POST",
+      "url": "/api/auth/register",
+      "status": 201,
+      "statusTexto": "Created",
+      "tiempo_ms": 1359,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 201",
+          "ok": true,
+          "error": null
+        },
+        {
+          "verificacion": "Devuelve token",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": {
+        "token": "eyJhbGciOiJI…(recortado)",
+        "user": {
+          "id": 3,
+          "nombre": "Estudiante Postman",
+          "email": "postman1796294787905@test.com",
+          "moneda": "COP",
+          "tema": "claro",
+          "umbralAlerta": 80,
+          "role": "USER"
+        }
+      }
+    },
+    {
+      "n": 3,
+      "carpeta": "1. Autenticación",
+      "nombre": "Registro con correo duplicado → 409",
+      "metodo": "POST",
+      "url": "/api/auth/register",
+      "status": 409,
+      "statusTexto": "Conflict",
+      "tiempo_ms": 76,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 409",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": {
+        "timestamp": "2026-12-03T05:46:29.405566625",
+        "status": 409,
+        "error": "Conflict",
+        "mensaje": "Ya existe una cuenta con ese correo",
+        "path": "/api/auth/register"
+      }
+    },
+    {
+      "n": 4,
+      "carpeta": "1. Autenticación",
+      "nombre": "Registro con contraseña débil → 400",
+      "metodo": "POST",
+      "url": "/api/auth/register",
+      "status": 400,
+      "statusTexto": "Bad Request",
+      "tiempo_ms": 38,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 400",
+          "ok": true,
+          "error": null
+        },
+        {
+          "verificacion": "Error en campo password",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": {
+        "timestamp": "2026-12-03T05:46:29.542950229",
+        "status": 400,
+        "error": "Bad Request",
+        "mensaje": "Hay datos inválidos en la solicitud",
+        "path": "/api/auth/register",
+        "campos": {
+          "password": "La contraseña debe tener al menos 8 caracteres, con letras y números"
+        }
+      }
+    },
+    {
+      "n": 5,
+      "carpeta": "1. Autenticación",
+      "nombre": "Login usuario",
+      "metodo": "POST",
+      "url": "/api/auth/login",
+      "status": 200,
+      "statusTexto": "OK",
+      "tiempo_ms": 222,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 200",
+          "ok": true,
+          "error": null
+        },
+        {
+          "verificacion": "Devuelve token",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": {
+        "token": "eyJhbGciOiJI…(recortado)",
+        "user": {
+          "id": 3,
+          "nombre": "Estudiante Postman",
+          "email": "postman1796294787905@test.com",
+          "moneda": "COP",
+          "tema": "claro",
+          "umbralAlerta": 80,
+          "role": "USER"
+        }
+      }
+    },
+    {
+      "n": 6,
+      "carpeta": "1. Autenticación",
+      "nombre": "Login con contraseña incorrecta → 401",
+      "metodo": "POST",
+      "url": "/api/auth/login",
+      "status": 401,
+      "statusTexto": "Unauthorized",
+      "tiempo_ms": 104,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 401",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": {
+        "timestamp": "2026-12-03T05:46:29.995170145",
+        "status": 401,
+        "error": "Unauthorized",
+        "mensaje": "Correo o contraseña incorrectos",
+        "path": "/api/auth/login"
+      }
+    },
+    {
+      "n": 7,
+      "carpeta": "1. Autenticación",
+      "nombre": "Recuperar contraseña (solicitar código)",
+      "metodo": "POST",
+      "url": "/api/auth/forgot-password",
+      "status": 200,
+      "statusTexto": "OK",
+      "tiempo_ms": 83,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 200",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": {
+        "mensaje": "Si el correo está registrado, se generó un código de recuperación válido por 30 minutos.",
+        "detalle": "9BB7CWGY"
+      }
+    },
+    {
+      "n": 8,
+      "carpeta": "1. Autenticación",
+      "nombre": "Acceso sin token → 401",
+      "metodo": "GET",
+      "url": "/api/transactions",
+      "status": 401,
+      "statusTexto": "Unauthorized",
+      "tiempo_ms": 32,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 401",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": {
+        "timestamp": "2026-12-03T05:46:30.237663327",
+        "status": 401,
+        "error": "Unauthorized",
+        "mensaje": "Debes iniciar sesión",
+        "path": "/api/transactions"
+      }
+    },
+    {
+      "n": 9,
+      "carpeta": "2. Perfil",
+      "nombre": "Mi perfil",
+      "metodo": "GET",
+      "url": "/api/users/me",
+      "status": 200,
+      "statusTexto": "OK",
+      "tiempo_ms": 129,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 200",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": {
+        "id": 3,
+        "nombre": "Estudiante Postman",
+        "email": "postman1796294787905@test.com",
+        "moneda": "COP",
+        "tema": "claro",
+        "umbralAlerta": 80,
+        "role": "USER"
+      }
+    },
+    {
+      "n": 10,
+      "carpeta": "2. Perfil",
+      "nombre": "Actualizar perfil y preferencias",
+      "metodo": "PUT",
+      "url": "/api/users/me",
+      "status": 200,
+      "statusTexto": "OK",
+      "tiempo_ms": 54,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 200",
+          "ok": true,
+          "error": null
+        },
+        {
+          "verificacion": "Umbral actualizado",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": {
+        "id": 3,
+        "nombre": "Estudiante Postman",
+        "email": "postman1796294787905@test.com",
+        "moneda": "COP",
+        "tema": "oscuro",
+        "umbralAlerta": 75,
+        "role": "USER"
+      }
+    },
+    {
+      "n": 11,
+      "carpeta": "2. Perfil",
+      "nombre": "Moneda no soportada → 400",
+      "metodo": "PUT",
+      "url": "/api/users/me",
+      "status": 400,
+      "statusTexto": "Bad Request",
+      "tiempo_ms": 18,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 400",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": {
+        "timestamp": "2026-12-03T05:46:30.658432528",
+        "status": 400,
+        "error": "Bad Request",
+        "mensaje": "Hay datos inválidos en la solicitud",
+        "path": "/api/users/me",
+        "campos": {
+          "moneda": "Moneda no soportada (COP, USD, EUR o MXN)"
+        }
+      }
+    },
+    {
+      "n": 12,
+      "carpeta": "3. Categorías",
+      "nombre": "Listar categorías (base + personales)",
+      "metodo": "GET",
+      "url": "/api/categories",
+      "status": 200,
+      "statusTexto": "OK",
+      "tiempo_ms": 104,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 200",
+          "ok": true,
+          "error": null
+        },
+        {
+          "verificacion": "Incluye categorías base",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": [
+        {
+          "id": 1,
+          "nombre": "Alimentación",
+          "tipo": "GASTO",
+          "esDefault": true,
+          "color": "#F97316"
+        },
+        {
+          "id": 3,
+          "nombre": "Estudio",
+          "tipo": "GASTO",
+          "esDefault": true,
+          "color": "#8B5CF6"
+        },
+        {
+          "id": 4,
+          "nombre": "Ocio",
+          "tipo": "GASTO",
+          "esDefault": true,
+          "color": "#EC4899"
+        },
+        {
+          "id": 7,
+          "nombre": "Otros",
+          "tipo": "GASTO",
+          "esDefault": true,
+          "color": "#6B7280"
+        },
+        {
+          "id": 6,
+          "nombre": "Salud",
+          "tipo": "GASTO",
+          "esDefault": true,
+          "color": "#EF4444"
+        },
+        {
+          "id": 2,
+          "nombre": "Transporte",
+          "tipo": "GASTO",
+          "esDefault": true,
+          "color": "#3B82F6"
+        },
+        {
+          "id": 5,
+          "nombre": "Vivienda",
+          "tipo": "GASTO",
+          "esDefault": true,
+          "color": "#14B8A6"
+        },
+        {
+          "id": 10,
+          "nombre": "Freelance",
+          "tipo": "INGRESO",
+          "esDefault": true,
+          "color": "#0EA5E9"
+        },
+        {
+          "id": 9,
+          "nombre": "Mesada",
+          "tipo": "INGRESO",
+          "esDefault": true,
+          "color": "#22C55E"
+        },
+        {
+          "id": 11,
+          "nombre": "Otros ingresos",
+          "tipo": "INGRESO",
+          "esDefault": true,
+          "color": "#84CC16"
+        },
+        {
+          "id": 8,
+          "nombre": "Salario",
+          "tipo": "INGRESO",
+          "esDefault": true,
+          "color": "#16A34A"
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "carpeta": "3. Categorías",
+      "nombre": "Crear categoría personal",
+      "metodo": "POST",
+      "url": "/api/categories",
+      "status": 201,
+      "statusTexto": "Created",
+      "tiempo_ms": 45,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 201",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": {
+        "id": 12,
+        "nombre": "Mascotas",
+        "tipo": "GASTO",
+        "esDefault": false,
+        "color": "#A855F7"
+      }
+    },
+    {
+      "n": 14,
+      "carpeta": "3. Categorías",
+      "nombre": "Categoría con nombre repetido → 409",
+      "metodo": "POST",
+      "url": "/api/categories",
+      "status": 409,
+      "statusTexto": "Conflict",
+      "tiempo_ms": 11,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 409",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": {
+        "timestamp": "2026-12-03T05:46:31.088642464",
+        "status": 409,
+        "error": "Conflict",
+        "mensaje": "Ya tienes una categoría con ese nombre",
+        "path": "/api/categories"
+      }
+    },
+    {
+      "n": 15,
+      "carpeta": "3. Categorías",
+      "nombre": "Editar categoría personal",
+      "metodo": "PUT",
+      "url": "/api/categories/12",
+      "status": 200,
+      "statusTexto": "OK",
+      "tiempo_ms": 36,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 200",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": {
+        "id": 12,
+        "nombre": "Mascota",
+        "tipo": "GASTO",
+        "esDefault": false,
+        "color": "#A855F7"
+      }
+    },
+    {
+      "n": 16,
+      "carpeta": "3. Categorías",
+      "nombre": "Usuario no puede editar categoría base → 403",
+      "metodo": "PUT",
+      "url": "/api/categories/1",
+      "status": 403,
+      "statusTexto": "Forbidden",
+      "tiempo_ms": 9,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 403",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": {
+        "timestamp": "2026-12-03T05:46:31.271131496",
+        "status": 403,
+        "error": "Forbidden",
+        "mensaje": "Las categorías base solo las puede modificar el administrador",
+        "path": "/api/categories/1"
+      }
+    },
+    {
+      "n": 17,
+      "carpeta": "3. Categorías",
+      "nombre": "Eliminar categoría personal",
+      "metodo": "DELETE",
+      "url": "/api/categories/12",
+      "status": 204,
+      "statusTexto": "No Content",
+      "tiempo_ms": 51,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 204",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": null
+    },
+    {
+      "n": 18,
+      "carpeta": "4. Movimientos",
+      "nombre": "Registrar ingreso",
+      "metodo": "POST",
+      "url": "/api/transactions",
+      "status": 201,
+      "statusTexto": "Created",
+      "tiempo_ms": 51,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 201",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": {
+        "id": 31,
+        "tipo": "INGRESO",
+        "monto": 2500000,
+        "fecha": "2026-12-03",
+        "descripcion": "Salario",
+        "categoryId": 8,
+        "categoryNombre": "Salario",
+        "categoryColor": "#16A34A"
+      }
+    },
+    {
+      "n": 19,
+      "carpeta": "4. Movimientos",
+      "nombre": "Registrar gasto",
+      "metodo": "POST",
+      "url": "/api/transactions",
+      "status": 201,
+      "statusTexto": "Created",
+      "tiempo_ms": 28,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 201",
+          "ok": true,
+          "error": null
+        },
+        {
+          "verificacion": "Monto exacto con 2 decimales",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": {
+        "id": 32,
+        "tipo": "GASTO",
+        "monto": 35000.5,
+        "fecha": "2026-12-03",
+        "descripcion": "Almuerzo en la universidad",
+        "categoryId": 1,
+        "categoryNombre": "Alimentación",
+        "categoryColor": "#F97316"
+      }
+    },
+    {
+      "n": 20,
+      "carpeta": "4. Movimientos",
+      "nombre": "Monto cero → 400",
+      "metodo": "POST",
+      "url": "/api/transactions",
+      "status": 400,
+      "statusTexto": "Bad Request",
+      "tiempo_ms": 7,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 400",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": {
+        "timestamp": "2026-12-03T05:46:31.686051851",
+        "status": 400,
+        "error": "Bad Request",
+        "mensaje": "Hay datos inválidos en la solicitud",
+        "path": "/api/transactions",
+        "campos": {
+          "monto": "El monto debe ser mayor que cero"
+        }
+      }
+    },
+    {
+      "n": 21,
+      "carpeta": "4. Movimientos",
+      "nombre": "Tipo inválido → 400",
+      "metodo": "POST",
+      "url": "/api/transactions",
+      "status": 400,
+      "statusTexto": "Bad Request",
+      "tiempo_ms": 14,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 400",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": {
+        "timestamp": "2026-12-03T05:46:31.743637498",
+        "status": 400,
+        "error": "Bad Request",
+        "mensaje": "El cuerpo de la solicitud no es válido (revisa formatos de fecha AAAA-MM-DD, números y tipos)",
+        "path": "/api/transactions"
+      }
+    },
+    {
+      "n": 22,
+      "carpeta": "4. Movimientos",
+      "nombre": "Categoría de otro tipo → 400",
+      "metodo": "POST",
+      "url": "/api/transactions",
+      "status": 400,
+      "statusTexto": "Bad Request",
+      "tiempo_ms": 31,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 400",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": {
+        "timestamp": "2026-12-03T05:46:31.843229867",
+        "status": 400,
+        "error": "Bad Request",
+        "mensaje": "La categoría 'Alimentación' es de tipo GASTO y el movimiento es INGRESO",
+        "path": "/api/transactions"
+      }
+    },
+    {
+      "n": 23,
+      "carpeta": "4. Movimientos",
+      "nombre": "Fecha futura → 400",
+      "metodo": "POST",
+      "url": "/api/transactions",
+      "status": 400,
+      "statusTexto": "Bad Request",
+      "tiempo_ms": 22,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 400",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": {
+        "timestamp": "2026-12-03T05:46:31.92207976",
+        "status": 400,
+        "error": "Bad Request",
+        "mensaje": "Hay datos inválidos en la solicitud",
+        "path": "/api/transactions",
+        "campos": {
+          "fecha": "La fecha no puede ser futura"
+        }
+      }
+    },
+    {
+      "n": 24,
+      "carpeta": "4. Movimientos",
+      "nombre": "Listar movimientos con filtros",
+      "metodo": "GET",
+      "url": "/api/transactions?tipo=GASTO&desde=2026-12-03&hasta=2026-12-03",
+      "status": 200,
+      "statusTexto": "OK",
+      "tiempo_ms": 59,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 200",
+          "ok": true,
+          "error": null
+        },
+        {
+          "verificacion": "Solo gastos",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": [
+        {
+          "id": 32,
+          "tipo": "GASTO",
+          "monto": 35000.5,
+          "fecha": "2026-12-03",
+          "descripcion": "Almuerzo en la universidad",
+          "categoryId": 1,
+          "categoryNombre": "Alimentación",
+          "categoryColor": "#F97316"
+        }
+      ]
+    },
+    {
+      "n": 25,
+      "carpeta": "4. Movimientos",
+      "nombre": "Consultar movimiento",
+      "metodo": "GET",
+      "url": "/api/transactions/32",
+      "status": 200,
+      "statusTexto": "OK",
+      "tiempo_ms": 13,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 200",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": {
+        "id": 32,
+        "tipo": "GASTO",
+        "monto": 35000.5,
+        "fecha": "2026-12-03",
+        "descripcion": "Almuerzo en la universidad",
+        "categoryId": 1,
+        "categoryNombre": "Alimentación",
+        "categoryColor": "#F97316"
+      }
+    },
+    {
+      "n": 26,
+      "carpeta": "4. Movimientos",
+      "nombre": "Editar movimiento",
+      "metodo": "PUT",
+      "url": "/api/transactions/32",
+      "status": 200,
+      "statusTexto": "OK",
+      "tiempo_ms": 21,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 200",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": {
+        "id": 32,
+        "tipo": "GASTO",
+        "monto": 350000,
+        "fecha": "2026-12-03",
+        "descripcion": "Mercado del mes",
+        "categoryId": 1,
+        "categoryNombre": "Alimentación",
+        "categoryColor": "#F97316"
+      }
+    },
+    {
+      "n": 27,
+      "carpeta": "5. Presupuestos y alertas",
+      "nombre": "Crear presupuesto por categoría (dispara alerta)",
+      "metodo": "POST",
+      "url": "/api/budgets",
+      "status": 201,
+      "statusTexto": "Created",
+      "tiempo_ms": 58,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 201",
+          "ok": true,
+          "error": null
+        },
+        {
+          "verificacion": "Consumo 87.5% → ADVERTENCIA (umbral 75%)",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": {
+        "id": 6,
+        "periodoMes": 12,
+        "periodoAnio": 2026,
+        "limite": 400000,
+        "categoryId": 1,
+        "categoryNombre": "Alimentación",
+        "categoryColor": "#F97316",
+        "global": false,
+        "gastado": 350000,
+        "disponible": 50000,
+        "porcentaje": 87.5,
+        "estadoAlerta": "ADVERTENCIA"
+      }
+    },
+    {
+      "n": 28,
+      "carpeta": "5. Presupuestos y alertas",
+      "nombre": "Presupuesto duplicado → 409",
+      "metodo": "POST",
+      "url": "/api/budgets",
+      "status": 409,
+      "statusTexto": "Conflict",
+      "tiempo_ms": 13,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 409",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": {
+        "timestamp": "2026-12-03T05:46:32.443438097",
+        "status": 409,
+        "error": "Conflict",
+        "mensaje": "Ya existe un presupuesto para Alimentación en ese mes",
+        "path": "/api/budgets"
+      }
+    },
+    {
+      "n": 29,
+      "carpeta": "5. Presupuestos y alertas",
+      "nombre": "Crear presupuesto global",
+      "metodo": "POST",
+      "url": "/api/budgets",
+      "status": 201,
+      "statusTexto": "Created",
+      "tiempo_ms": 37,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 201",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": {
+        "id": 7,
+        "periodoMes": 12,
+        "periodoAnio": 2026,
+        "limite": 1200000,
+        "categoryId": null,
+        "categoryNombre": null,
+        "categoryColor": null,
+        "global": true,
+        "gastado": 350000,
+        "disponible": 850000,
+        "porcentaje": 29.17,
+        "estadoAlerta": "OK"
+      }
+    },
+    {
+      "n": 30,
+      "carpeta": "5. Presupuestos y alertas",
+      "nombre": "Listar presupuestos del mes",
+      "metodo": "GET",
+      "url": "/api/budgets?mes=12&anio=2026",
+      "status": 200,
+      "statusTexto": "OK",
+      "tiempo_ms": 24,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 200",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": [
+        {
+          "id": 7,
+          "periodoMes": 12,
+          "periodoAnio": 2026,
+          "limite": 1200000,
+          "categoryId": null,
+          "categoryNombre": null,
+          "categoryColor": null,
+          "global": true,
+          "gastado": 350000,
+          "disponible": 850000,
+          "porcentaje": 29.17,
+          "estadoAlerta": "OK"
+        },
+        {
+          "id": 6,
+          "periodoMes": 12,
+          "periodoAnio": 2026,
+          "limite": 400000,
+          "categoryId": 1,
+          "categoryNombre": "Alimentación",
+          "categoryColor": "#F97316",
+          "global": false,
+          "gastado": 350000,
+          "disponible": 50000,
+          "porcentaje": 87.5,
+          "estadoAlerta": "ADVERTENCIA"
+        }
+      ]
+    },
+    {
+      "n": 31,
+      "carpeta": "5. Presupuestos y alertas",
+      "nombre": "Alertas del mes",
+      "metodo": "GET",
+      "url": "/api/alerts?mes=12&anio=2026",
+      "status": 200,
+      "statusTexto": "OK",
+      "tiempo_ms": 24,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 200",
+          "ok": true,
+          "error": null
+        },
+        {
+          "verificacion": "Hay al menos una alerta",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": [
+        {
+          "nivel": "ADVERTENCIA",
+          "mensaje": "Has usado el 87.5% de tu presupuesto de Alimentación (umbral 75%).",
+          "budgetId": 6,
+          "porcentaje": 87.5
+        }
+      ]
+    },
+    {
+      "n": 32,
+      "carpeta": "5. Presupuestos y alertas",
+      "nombre": "Editar presupuesto",
+      "metodo": "PUT",
+      "url": "/api/budgets/6",
+      "status": 200,
+      "statusTexto": "OK",
+      "tiempo_ms": 22,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 200",
+          "ok": true,
+          "error": null
+        },
+        {
+          "verificacion": "70% → OK",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": {
+        "id": 6,
+        "periodoMes": 12,
+        "periodoAnio": 2026,
+        "limite": 500000,
+        "categoryId": 1,
+        "categoryNombre": "Alimentación",
+        "categoryColor": "#F97316",
+        "global": false,
+        "gastado": 350000,
+        "disponible": 150000,
+        "porcentaje": 70,
+        "estadoAlerta": "OK"
+      }
+    },
+    {
+      "n": 33,
+      "carpeta": "6. Metas de ahorro",
+      "nombre": "Crear meta",
+      "metodo": "POST",
+      "url": "/api/goals",
+      "status": 201,
+      "statusTexto": "Created",
+      "tiempo_ms": 37,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 201",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": {
+        "id": 3,
+        "nombre": "Fondo de emergencia",
+        "montoObjetivo": 500000,
+        "fechaLimite": "2099-12-31",
+        "estado": "ACTIVA",
+        "acumulado": 0,
+        "faltante": 500000,
+        "avance": 0,
+        "diasRestantes": 26691
+      }
+    },
+    {
+      "n": 34,
+      "carpeta": "6. Metas de ahorro",
+      "nombre": "Registrar aporte (50%)",
+      "metodo": "POST",
+      "url": "/api/goals/3/contributions",
+      "status": 201,
+      "statusTexto": "Created",
+      "tiempo_ms": 47,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 201",
+          "ok": true,
+          "error": null
+        },
+        {
+          "verificacion": "Avance 50%",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": {
+        "id": 3,
+        "nombre": "Fondo de emergencia",
+        "montoObjetivo": 500000,
+        "fechaLimite": "2099-12-31",
+        "estado": "ACTIVA",
+        "acumulado": 250000,
+        "faltante": 250000,
+        "avance": 50,
+        "diasRestantes": 26691
+      }
+    },
+    {
+      "n": 35,
+      "carpeta": "6. Metas de ahorro",
+      "nombre": "Aporte que supera la meta (rechazado)",
+      "metodo": "POST",
+      "url": "/api/goals/3/contributions",
+      "status": 400,
+      "statusTexto": "Bad Request",
+      "tiempo_ms": 33,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 400",
+          "ok": true,
+          "error": null
+        },
+        {
+          "verificacion": "Mensaje con el máximo permitido",
+          "ok": true,
+          "error": null
+        },
+        {
+          "verificacion": "Error asociado al campo monto",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": {
+        "timestamp": "2026-12-03T05:46:33.128277973",
+        "status": 400,
+        "error": "Bad Request",
+        "mensaje": "El aporte supera el valor de la meta. Puedes aportar máximo $ 250.000.",
+        "path": "/api/goals/3/contributions",
+        "campos": {
+          "monto": "El aporte supera el valor de la meta. Puedes aportar máximo $ 250.000."
+        }
+      }
+    },
+    {
+      "n": 36,
+      "carpeta": "6. Metas de ahorro",
+      "nombre": "Aporte exacto de lo que falta (meta completada)",
+      "metodo": "POST",
+      "url": "/api/goals/3/contributions",
+      "status": 201,
+      "statusTexto": "Created",
+      "tiempo_ms": 27,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 201",
+          "ok": true,
+          "error": null
+        },
+        {
+          "verificacion": "Avance 100% y meta completada",
+          "ok": true,
+          "error": null
+        },
+        {
+          "verificacion": "Lo aportado no supera la meta",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": {
+        "id": 3,
+        "nombre": "Fondo de emergencia",
+        "montoObjetivo": 500000,
+        "fechaLimite": "2099-12-31",
+        "estado": "COMPLETADA",
+        "acumulado": 500000,
+        "faltante": 0,
+        "avance": 100,
+        "diasRestantes": 26691
+      }
+    },
+    {
+      "n": 37,
+      "carpeta": "6. Metas de ahorro",
+      "nombre": "Listar aportes",
+      "metodo": "GET",
+      "url": "/api/goals/3/contributions",
+      "status": 200,
+      "statusTexto": "OK",
+      "tiempo_ms": 26,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 200",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": [
+        {
+          "id": 5,
+          "monto": 250000,
+          "fecha": "2026-12-03",
+          "nota": null
+        },
+        {
+          "id": 4,
+          "monto": 250000,
+          "fecha": "2026-12-03",
+          "nota": "Primer aporte"
+        }
+      ]
+    },
+    {
+      "n": 38,
+      "carpeta": "6. Metas de ahorro",
+      "nombre": "Listar metas",
+      "metodo": "GET",
+      "url": "/api/goals",
+      "status": 200,
+      "statusTexto": "OK",
+      "tiempo_ms": 14,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 200",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": [
+        {
+          "id": 3,
+          "nombre": "Fondo de emergencia",
+          "montoObjetivo": 500000,
+          "fechaLimite": "2099-12-31",
+          "estado": "COMPLETADA",
+          "acumulado": 500000,
+          "faltante": 0,
+          "avance": 100,
+          "diasRestantes": 26691
+        }
+      ]
+    },
+    {
+      "n": 39,
+      "carpeta": "7. Estadísticas",
+      "nombre": "Resumen del mes",
+      "metodo": "GET",
+      "url": "/api/stats/summary",
+      "status": 200,
+      "statusTexto": "OK",
+      "tiempo_ms": 86,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 200",
+          "ok": true,
+          "error": null
+        },
+        {
+          "verificacion": "Balance = ingresos - gastos",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": {
+        "desde": "2026-12-01",
+        "hasta": "2026-12-31",
+        "ingresos": 2500000,
+        "gastos": 350000,
+        "balance": 2150000,
+        "tasaAhorro": 86,
+        "gastosPorCategoria": [
+          {
+            "categoryId": 1,
+            "nombre": "Alimentación",
+            "color": "#F97316",
+            "total": 350000,
+            "porcentaje": 100
+          }
+        ],
+        "ingresosPorCategoria": [
+          {
+            "categoryId": 8,
+            "nombre": "Salario",
+            "color": "#16A34A",
+            "total": 2500000,
+            "porcentaje": 100
+          }
+        ],
+        "tendencia": [
+          {
+            "anio": 2026,
+            "mes": 12,
+            "etiqueta": "dic 2026",
+            "ingresos": 2500000,
+            "gastos": 350000,
+            "balance": 2150000,
+            "presupuesto": 1200000
+          }
+        ],
+        "presupuestoPorCategoria": [
+          {
+            "categoryId": 1,
+            "nombre": "Alimentación",
+            "color": "#F97316",
+            "limite": 500000,
+            "gastado": 350000,
+            "disponible": 150000,
+            "porcentaje": 70,
+            "estadoAlerta": "OK"
+          }
+        ]
+      }
+    },
+    {
+      "n": 40,
+      "carpeta": "7. Estadísticas",
+      "nombre": "Resumen por rango",
+      "metodo": "GET",
+      "url": "/api/stats/summary?desde=2026-01-01&hasta=2026-12-31",
+      "status": 200,
+      "statusTexto": "OK",
+      "tiempo_ms": 76,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 200",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": {
+        "desde": "2026-01-01",
+        "hasta": "2026-12-31",
+        "ingresos": 2500000,
+        "gastos": 350000,
+        "balance": 2150000,
+        "tasaAhorro": 86,
+        "gastosPorCategoria": [
+          {
+            "categoryId": 1,
+            "nombre": "Alimentación",
+            "color": "#F97316",
+            "total": 350000,
+            "porcentaje": 100
+          }
+        ],
+        "ingresosPorCategoria": [
+          {
+            "categoryId": 8,
+            "nombre": "Salario",
+            "color": "#16A34A",
+            "total": 2500000,
+            "porcentaje": 100
+          }
+        ],
+        "tendencia": [
+          {
+            "anio": 2026,
+            "mes": 1,
+            "etiqueta": "ene 2026",
+            "ingresos": 0,
+            "gastos": 0,
+            "balance": 0,
+            "presupuesto": null
+          },
+          {
+            "anio": 2026,
+            "mes": 2,
+            "etiqueta": "feb 2026",
+            "ingresos": 0,
+            "gastos": 0,
+            "balance": 0,
+            "presupuesto": null
+          },
+          {
+            "anio": 2026,
+            "mes": 3,
+            "etiqueta": "mar 2026",
+            "ingresos": 0,
+            "gastos": 0,
+            "balance": 0,
+            "presupuesto": null
+          },
+          {
+            "anio": 2026,
+            "mes": 4,
+            "etiqueta": "abr 2026",
+            "ingresos": 0,
+            "gastos": 0,
+            "balance": 0,
+            "presupuesto": null
+          },
+          {
+            "anio": 2026,
+            "mes": 5,
+            "etiqueta": "may 2026",
+            "ingresos": 0,
+            "gastos": 0,
+            "balance": 0,
+            "presupuesto": null
+          },
+          {
+            "anio": 2026,
+            "mes": 6,
+            "etiqueta": "jun 2026",
+            "ingresos": 0,
+            "gastos": 0,
+            "balance": 0,
+            "presupuesto": null
+          },
+          {
+            "anio": 2026,
+            "mes": 7,
+            "etiqueta": "jul 2026",
+            "ingresos": 0,
+            "gastos": 0,
+            "balance": 0,
+            "presupuesto": null
+          },
+          {
+            "anio": 2026,
+            "mes": 8,
+            "etiqueta": "ago 2026",
+            "ingresos": 0,
+            "gastos": 0,
+            "balance": 0,
+            "presupuesto": null
+          },
+          {
+            "anio": 2026,
+            "mes": 9,
+            "etiqueta": "sept 2026",
+            "ingresos": 0,
+            "gastos": 0,
+            "balance": 0,
+            "presupuesto": null
+          },
+          {
+            "anio": 2026,
+            "mes": 10,
+            "etiqueta": "oct 2026",
+            "ingresos": 0,
+            "gastos": 0,
+            "balance": 0,
+            "presupuesto": null
+          },
+          {
+            "anio": 2026,
+            "mes": 11,
+            "etiqueta": "nov 2026",
+            "ingresos": 0,
+            "gastos": 0,
+            "balance": 0,
+            "presupuesto": null
+          },
+          {
+            "anio": 2026,
+            "mes": 12,
+            "etiqueta": "dic 2026",
+            "ingresos": 2500000,
+            "gastos": 350000,
+            "balance": 2150000,
+            "presupuesto": 1200000
+          }
+        ],
+        "presupuestoPorCategoria": [
+          {
+            "categoryId": 1,
+            "nombre": "Alimentación",
+            "color": "#F97316",
+            "limite": 500000,
+            "gastado": 350000,
+            "disponible": 150000,
+            "porcentaje": 70,
+            "estadoAlerta": "OK"
+          }
+        ]
+      }
+    },
+    {
+      "n": 41,
+      "carpeta": "7. Estadísticas",
+      "nombre": "Rango invertido → 400",
+      "metodo": "GET",
+      "url": "/api/stats/summary?desde=2026-12-31&hasta=2026-01-01",
+      "status": 400,
+      "statusTexto": "Bad Request",
+      "tiempo_ms": 9,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 400",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": {
+        "timestamp": "2026-12-03T05:46:33.856867503",
+        "status": 400,
+        "error": "Bad Request",
+        "mensaje": "La fecha inicial no puede ser posterior a la final",
+        "path": "/api/stats/summary"
+      }
+    },
+    {
+      "n": 42,
+      "carpeta": "7. Estadísticas",
+      "nombre": "Dashboard",
+      "metodo": "GET",
+      "url": "/api/dashboard",
+      "status": 200,
+      "statusTexto": "OK",
+      "tiempo_ms": 49,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 200",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": {
+        "mes": 12,
+        "anio": 2026,
+        "ingresosMes": 2500000,
+        "gastosMes": 350000,
+        "balanceMes": 2150000,
+        "alertas": [],
+        "metas": [
+          {
+            "id": 3,
+            "nombre": "Fondo de emergencia",
+            "montoObjetivo": 500000,
+            "fechaLimite": "2099-12-31",
+            "estado": "COMPLETADA",
+            "acumulado": 500000,
+            "faltante": 0,
+            "avance": 100,
+            "diasRestantes": 26691
+          }
+        ],
+        "recientes": [
+          {
+            "id": 32,
+            "tipo": "GASTO",
+            "monto": 350000,
+            "fecha": "2026-12-03",
+            "descripcion": "Mercado del mes",
+            "categoryId": 1,
+            "categoryNombre": "Alimentación",
+            "categoryColor": "#F97316"
+          },
+          {
+            "id": 31,
+            "tipo": "INGRESO",
+            "monto": 2500000,
+            "fecha": "2026-12-03",
+            "descripcion": "Salario",
+            "categoryId": 8,
+            "categoryNombre": "Salario",
+            "categoryColor": "#16A34A"
+          }
+        ],
+        "gastosPorCategoria": [
+          {
+            "categoryId": 1,
+            "nombre": "Alimentación",
+            "color": "#F97316",
+            "total": 350000,
+            "porcentaje": 100
+          }
+        ]
+      }
+    },
+    {
+      "n": 43,
+      "carpeta": "8. Retos (opcional)",
+      "nombre": "Retos disponibles",
+      "metodo": "GET",
+      "url": "/api/challenges",
+      "status": 200,
+      "statusTexto": "OK",
+      "tiempo_ms": 27,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 200",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": [
+        {
+          "id": 1,
+          "nombre": "Semana sin domicilios",
+          "descripcion": "Gasta máximo $60.000 en Alimentación durante 7 días.",
+          "tipo": "LIMITAR_GASTO_CATEGORIA",
+          "montoObjetivo": 60000,
+          "duracionDias": 7,
+          "categoryId": 1,
+          "categoryNombre": "Alimentación",
+          "participando": false
+        },
+        {
+          "id": 2,
+          "nombre": "Ahorra $200.000 este mes",
+          "descripcion": "Logra que tus ingresos superen tus gastos en $200.000 durante 30 días.",
+          "tipo": "AHORRAR_MONTO",
+          "montoObjetivo": 200000,
+          "duracionDias": 30,
+          "categoryId": null,
+          "categoryNombre": null,
+          "participando": false
+        },
+        {
+          "id": 3,
+          "nombre": "Ocio consciente",
+          "descripcion": "No gastes más de $50.000 en Ocio durante 15 días.",
+          "tipo": "LIMITAR_GASTO_CATEGORIA",
+          "montoObjetivo": 50000,
+          "duracionDias": 15,
+          "categoryId": 4,
+          "categoryNombre": "Ocio",
+          "participando": false
+        }
+      ]
+    },
+    {
+      "n": 44,
+      "carpeta": "8. Retos (opcional)",
+      "nombre": "Unirme a un reto",
+      "metodo": "POST",
+      "url": "/api/challenges/1/join",
+      "status": 201,
+      "statusTexto": "Created",
+      "tiempo_ms": 30,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 201",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": {
+        "id": 1,
+        "reto": {
+          "id": 1,
+          "nombre": "Semana sin domicilios",
+          "descripcion": "Gasta máximo $60.000 en Alimentación durante 7 días.",
+          "tipo": "LIMITAR_GASTO_CATEGORIA",
+          "montoObjetivo": 60000,
+          "duracionDias": 7,
+          "categoryId": 1,
+          "categoryNombre": "Alimentación",
+          "participando": true
+        },
+        "fechaInicio": "2026-12-03",
+        "fechaFin": "2026-12-09",
+        "valorActual": 350000,
+        "objetivo": 60000,
+        "porcentaje": 583.33,
+        "estado": "FALLIDO",
+        "mensaje": "Superaste el límite de gasto del reto."
+      }
+    },
+    {
+      "n": 45,
+      "carpeta": "8. Retos (opcional)",
+      "nombre": "Unirme dos veces → 409",
+      "metodo": "POST",
+      "url": "/api/challenges/1/join",
+      "status": 409,
+      "statusTexto": "Conflict",
+      "tiempo_ms": 11,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 409",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": {
+        "timestamp": "2026-12-03T05:46:34.22594947",
+        "status": 409,
+        "error": "Conflict",
+        "mensaje": "Ya estás participando en este reto",
+        "path": "/api/challenges/1/join"
+      }
+    },
+    {
+      "n": 46,
+      "carpeta": "8. Retos (opcional)",
+      "nombre": "Mis retos con progreso",
+      "metodo": "GET",
+      "url": "/api/challenges/mine",
+      "status": 200,
+      "statusTexto": "OK",
+      "tiempo_ms": 20,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 200",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": [
+        {
+          "id": 1,
+          "reto": {
+            "id": 1,
+            "nombre": "Semana sin domicilios",
+            "descripcion": "Gasta máximo $60.000 en Alimentación durante 7 días.",
+            "tipo": "LIMITAR_GASTO_CATEGORIA",
+            "montoObjetivo": 60000,
+            "duracionDias": 7,
+            "categoryId": 1,
+            "categoryNombre": "Alimentación",
+            "participando": true
+          },
+          "fechaInicio": "2026-12-03",
+          "fechaFin": "2026-12-09",
+          "valorActual": 350000,
+          "objetivo": 60000,
+          "porcentaje": 583.33,
+          "estado": "FALLIDO",
+          "mensaje": "Superaste el límite de gasto del reto."
+        }
+      ]
+    },
+    {
+      "n": 47,
+      "carpeta": "9. Administrador",
+      "nombre": "Usuario normal en ruta admin → 403",
+      "metodo": "GET",
+      "url": "/api/admin/metrics",
+      "status": 403,
+      "statusTexto": "Forbidden",
+      "tiempo_ms": 5,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 403",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": {
+        "timestamp": "2026-12-03T05:46:34.42089224",
+        "status": 403,
+        "error": "Forbidden",
+        "mensaje": "No tienes permisos para esta acción",
+        "path": "/api/admin/metrics"
+      }
+    },
+    {
+      "n": 48,
+      "carpeta": "9. Administrador",
+      "nombre": "Login administrador",
+      "metodo": "POST",
+      "url": "/api/auth/login",
+      "status": 200,
+      "statusTexto": "OK",
+      "tiempo_ms": 80,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 200",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": {
+        "token": "eyJhbGciOiJI…(recortado)",
+        "user": {
+          "id": 1,
+          "nombre": "Administrador FinanZ",
+          "email": "admin@finanz.local",
+          "moneda": "COP",
+          "tema": "claro",
+          "umbralAlerta": 80,
+          "role": "ADMIN"
+        }
+      }
+    },
+    {
+      "n": 49,
+      "carpeta": "9. Administrador",
+      "nombre": "Métricas generales (sin montos)",
+      "metodo": "GET",
+      "url": "/api/admin/metrics",
+      "status": 200,
+      "statusTexto": "OK",
+      "tiempo_ms": 113,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 200",
+          "ok": true,
+          "error": null
+        },
+        {
+          "verificacion": "No expone montos",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": {
+        "totalUsuarios": 3,
+        "usuariosNuevosMes": 3,
+        "usuariosActivosMes": 2,
+        "totalMovimientos": 32,
+        "movimientosMes": 12,
+        "totalMetas": 3,
+        "metasCompletadas": 1,
+        "categoriasBase": 11,
+        "retosActivos": 3,
+        "movimientosPorMes": [
+          {
+            "etiqueta": "jul 2026",
+            "cantidad": 0
+          },
+          {
+            "etiqueta": "ago 2026",
+            "cantidad": 0
+          },
+          {
+            "etiqueta": "sept 2026",
+            "cantidad": 0
+          },
+          {
+            "etiqueta": "oct 2026",
+            "cantidad": 10
+          },
+          {
+            "etiqueta": "nov 2026",
+            "cantidad": 10
+          },
+          {
+            "etiqueta": "dic 2026",
+            "cantidad": 12
+          }
+        ]
+      }
+    },
+    {
+      "n": 50,
+      "carpeta": "9. Administrador",
+      "nombre": "Crear categoría base",
+      "metodo": "POST",
+      "url": "/api/admin/categories",
+      "status": 201,
+      "statusTexto": "Created",
+      "tiempo_ms": 13,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 201",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": {
+        "id": 13,
+        "nombre": "Regalos",
+        "tipo": "GASTO",
+        "esDefault": true,
+        "color": "#F43F5E"
+      }
+    },
+    {
+      "n": 51,
+      "carpeta": "9. Administrador",
+      "nombre": "Listar categorías base",
+      "metodo": "GET",
+      "url": "/api/admin/categories",
+      "status": 200,
+      "statusTexto": "OK",
+      "tiempo_ms": 12,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 200",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": [
+        {
+          "id": 1,
+          "nombre": "Alimentación",
+          "tipo": "GASTO",
+          "esDefault": true,
+          "color": "#F97316"
+        },
+        {
+          "id": 3,
+          "nombre": "Estudio",
+          "tipo": "GASTO",
+          "esDefault": true,
+          "color": "#8B5CF6"
+        },
+        {
+          "id": 4,
+          "nombre": "Ocio",
+          "tipo": "GASTO",
+          "esDefault": true,
+          "color": "#EC4899"
+        },
+        {
+          "id": 7,
+          "nombre": "Otros",
+          "tipo": "GASTO",
+          "esDefault": true,
+          "color": "#6B7280"
+        },
+        {
+          "id": 13,
+          "nombre": "Regalos",
+          "tipo": "GASTO",
+          "esDefault": true,
+          "color": "#F43F5E"
+        },
+        {
+          "id": 6,
+          "nombre": "Salud",
+          "tipo": "GASTO",
+          "esDefault": true,
+          "color": "#EF4444"
+        },
+        {
+          "id": 2,
+          "nombre": "Transporte",
+          "tipo": "GASTO",
+          "esDefault": true,
+          "color": "#3B82F6"
+        },
+        {
+          "id": 5,
+          "nombre": "Vivienda",
+          "tipo": "GASTO",
+          "esDefault": true,
+          "color": "#14B8A6"
+        },
+        {
+          "id": 10,
+          "nombre": "Freelance",
+          "tipo": "INGRESO",
+          "esDefault": true,
+          "color": "#0EA5E9"
+        },
+        {
+          "id": 9,
+          "nombre": "Mesada",
+          "tipo": "INGRESO",
+          "esDefault": true,
+          "color": "#22C55E"
+        },
+        {
+          "id": 11,
+          "nombre": "Otros ingresos",
+          "tipo": "INGRESO",
+          "esDefault": true,
+          "color": "#84CC16"
+        },
+        {
+          "id": 8,
+          "nombre": "Salario",
+          "tipo": "INGRESO",
+          "esDefault": true,
+          "color": "#16A34A"
+        }
+      ]
+    },
+    {
+      "n": 52,
+      "carpeta": "10. Limpieza",
+      "nombre": "Eliminar movimiento",
+      "metodo": "DELETE",
+      "url": "/api/transactions/32",
+      "status": 204,
+      "statusTexto": "No Content",
+      "tiempo_ms": 17,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 204",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": null
+    },
+    {
+      "n": 53,
+      "carpeta": "10. Limpieza",
+      "nombre": "Movimiento eliminado → 404",
+      "metodo": "GET",
+      "url": "/api/transactions/32",
+      "status": 404,
+      "statusTexto": "Not Found",
+      "tiempo_ms": 17,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 404",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": {
+        "timestamp": "2026-12-03T05:46:35.082522198",
+        "status": 404,
+        "error": "Not Found",
+        "mensaje": "Movimiento no encontrado",
+        "path": "/api/transactions/32"
+      }
+    },
+    {
+      "n": 54,
+      "carpeta": "10. Limpieza",
+      "nombre": "Eliminar presupuesto",
+      "metodo": "DELETE",
+      "url": "/api/budgets/6",
+      "status": 204,
+      "statusTexto": "No Content",
+      "tiempo_ms": 15,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 204",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": null
+    },
+    {
+      "n": 55,
+      "carpeta": "10. Limpieza",
+      "nombre": "Eliminar meta",
+      "metodo": "DELETE",
+      "url": "/api/goals/3",
+      "status": 204,
+      "statusTexto": "No Content",
+      "tiempo_ms": 39,
+      "ok": true,
+      "aserciones": [
+        {
+          "verificacion": "Status 204",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "respuesta": null
+    }
+  ]
+}
